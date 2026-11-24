@@ -2,7 +2,7 @@ window.ATOM_SEARCH_INDEX = [
 {
   "title": "同题脚本对照｜知识 × 轻新闻",
   "type": "报告 · 脚本实验",
-  "summary": "三题六稿，比较开源写作 Skill 和现有脚本流程，附完整口播、分镜与信源。",
+  "summary": "三题十二稿。每题用三套开源 Skill 和现有脚本流程分别写一遍，任选两稿对照。",
   "keywords": "知识短片 轻新闻 脚本 口播 分镜 开源 Skill 对照",
   "url": "/reports/2026/11/knowledge-video-script-comparison/",
   "date": "2026-11-23"
