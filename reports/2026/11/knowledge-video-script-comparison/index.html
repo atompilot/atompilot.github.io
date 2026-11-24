@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同题脚本对照｜知识 × 轻新闻</title>
+  <meta name="description" content="六版中文短视频脚本并排对照。李飞飞与世界模型、黄仁勋与英伟达董事会、主动式 AI 助理，每题附分镜和信源。">
+  <meta name="keywords" content="视频脚本, 知识短片, 轻新闻, 李飞飞, RSI, 黄仁勋, 英伟达, 董事会, OpenClaw, 主动式 AI, WorkBuddy, Muse, Grok Bot, Today, 开源 Skill">
+  <meta name="theme-color" content="#172b26">
+  <style>
+    :root{color-scheme:light;--ink:#172b26;--muted:#4e6259;--paper:#f2f5ef;--line:#cdd8cb;--lime:#d4f383;--accent:#2f5d34;--white:#fff}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+    [hidden]{display:none!important}
+    a{color:inherit;text-underline-offset:.24em}
+    a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #267334;outline-offset:4px}
+    button,input{font:inherit}
+    .shell{max-width:1220px;margin:auto;padding-inline:clamp(18px,4.4vw,52px)}
+    .hero{background:var(--ink);color:#f8fcf4}
+    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #426057;padding-block:16px}
+    .hero-top a,.hero-top time{font-size:.88rem;color:#d6e7d6}
+    .hero-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;padding-block:clamp(26px,4.4vw,52px)}
+    .eyebrow{margin:0 0 13px;color:var(--lime);font-size:.9rem;letter-spacing:.09em;font-weight:700}
+    h1,h2,h3,p{overflow-wrap:anywhere}
+    h1{font-size:clamp(2.9rem,7vw,5.7rem);font-weight:790;line-height:1.04;letter-spacing:-.065em;margin:0}
+    .intro{margin:16px 0 0;color:#dae9db;max-width:39em}
+    .hero-count{display:flex;align-items:flex-end;gap:24px;color:var(--lime);white-space:nowrap}
+    .hero-count div{display:grid;gap:4px;text-align:left;border-left:1px solid #58705c;padding-left:16px}
+    .hero-count strong{font:700 clamp(2rem,5vw,3.55rem)/1 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .hero-count small{color:#dcebdc;font-size:.82rem}
+    .toolbar{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;padding-block:20px;border-bottom:1px solid var(--line)}
+    .topic-nav,.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+    .topic-nav a{border:1px solid transparent;border-radius:6px;padding:7px 12px;font-weight:680;text-decoration:none}
+    .topic-nav a:hover{border-color:var(--line);background:#fff}
+    .topic-nav a[aria-current="location"]{color:white;background:var(--ink)}
+    .controls{gap:16px}
+    .controls label{cursor:pointer;font-size:.9rem;color:var(--muted);display:flex;gap:7px;align-items:center}
+    .controls input{width:16px;height:16px;accent-color:var(--accent);margin:0}
+    .topic{padding:31px 0 50px;scroll-margin-top:86px}
+    .topic-heading{display:flex;justify-content:space-between;gap:18px;align-items:end;margin:0 0 20px}
+    .topic-heading h2{font-size:clamp(1.62rem,3.4vw,2.65rem);line-height:1.16;letter-spacing:-.046em;margin:0}
+    .topic-heading p{color:var(--muted);margin:10px 0 0}
+    .fact-jump{flex-shrink:0;font-size:.91rem;color:var(--accent)}
+    .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .draft{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;border-top:4px solid #789284}
+    .draft:nth-child(2){border-top-color:#507b39}
+    .draft-header{padding:19px clamp(14px,2.5vw,27px);background:#eaf0e9;border-bottom:1px solid var(--line)}
+    .draft:nth-child(2) .draft-header{background:#e6efda}
+    .draft-label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px}
+    .letter{font:700 .95rem ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--ink);color:white;border-radius:4px;padding:4px 7px}
+    .method{font-size:.89rem;margin-right:auto;color:var(--ink);font-weight:660}
+    .meta{font:600 .86rem ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);white-space:nowrap}
+    .draft h3{margin:12px 0 0;font-size:clamp(1.25rem,2.4vw,1.62rem);line-height:1.35;letter-spacing:-.025em}
+    .angle{margin:6px 0 0;color:var(--muted);font-size:.93rem}
+    .beats{margin:0;padding:1px clamp(14px,2.5vw,27px);list-style:none}
+    .beat{padding:16px 0;border-bottom:1px solid #e3eae0}
+    .beat:last-child{border-bottom:0}
+    .beat-meta{display:flex;gap:8px;align-items:center;min-height:23px}
+    .beat-time{color:#4e6259;font:650 .83rem ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+    .refs{display:inline-flex;gap:4px;flex-wrap:wrap}
+    .refs a{min-width:20px;min-height:21px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;padding:0 3px;background:#eef4e7;color:#305d34;text-decoration:none;font:650 .79rem ui-monospace,SFMono-Regular,Consolas,monospace}
+    .refs a:hover{background:#d8edbd;text-decoration:underline}
+    .voice{margin:7px 0 0;font-size:1.05rem;line-height:1.72;white-space:pre-line}
+    .visual{margin:9px 0 0;padding-left:10px;border-left:2px solid #cbdac8;color:var(--muted);font-size:.91rem}
+    .visual strong{color:#365344;margin-right:.5em;font-size:.82rem}
+    .draft-footer{padding:10px clamp(14px,2.5vw,27px) 14px}
+    .copy{padding:5px 10px;border-radius:5px;border:1px solid #aabdaa;background:transparent;color:var(--ink);cursor:pointer;font-size:.87rem}
+    .copy:hover{background:#eef4e7}
+    .review{display:grid;gap:13px;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:#eaf1e4;padding:20px clamp(15px,2.6vw,27px)}
+    .review h3,.evidence h3{margin:0;font-size:1.12rem}
+    .review dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 28px;margin:0}
+    .review dt{font-weight:700;font-size:.88rem}
+    .review dd{margin:3px 0 0}
+    .review .full{grid-column:1 / -1}
+    .review small,.skill-meta{color:var(--muted);font-size:.89rem}
+    .evidence{scroll-margin-top:86px;margin-top:15px;background:var(--white);border:1px solid var(--line);border-radius:8px}
+    .evidence>summary{padding:14px 18px;cursor:pointer;font-weight:700}
+    .evidence-body{padding:1px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .facts,.source-list{padding-left:1.35em;margin:8px 0 0}
+    .facts li,.source-list li{margin-bottom:9px;padding-left:4px}
+    .facts .refs{margin-left:5px}
+    .source-list li{scroll-margin-top:86px}
+    .source-list li:target{background:#edf5da}
+    .source-list small{display:block;color:var(--muted);font-size:.83rem}
+    .site-footer{border-top:1px solid var(--line);margin-bottom:25px;padding-top:15px;color:var(--muted);font-size:.91rem}
+    .site-footer p{margin:0}
+    .blind .method,.blind .angle,.blind .review,.voice-only .visual{display:none}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:760px){
+      .hero-main{grid-template-columns:1fr;gap:18px}
+      .hero-count{gap:17px}
+      .toolbar{gap:11px;align-items:start}
+      .topic-nav a{padding:6px 8px;font-size:.88rem}
+      .controls{padding-left:3px}
+      .topic-heading{align-items:start;flex-direction:column;gap:7px}
+      .topic{padding-top:23px}.topic,.source-list li,.evidence{scroll-margin-top:115px}
+      .pair{grid-template-columns:minmax(0,1fr);gap:14px}
+      .review dl,.evidence-body{grid-template-columns:minmax(0,1fr)}
+    }
+    @media print{
+      .hero{background:white;color:#111}.hero *{color:#111!important}
+      .controls,.copy{display:none!important}
+      .topic[hidden]{display:block!important}
+      .topic{break-before:page}.topic:first-of-type{break-before:auto}
+      .beat{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <div class="hero-top"><a href="https://atompilot.github.io/reports/">Atom Wang · 报告库</a><time datetime="2026-11-23">2026 年 11 月 23 日</time></div>
+      <div class="hero-main">
+        <div>
+          <p class="eyebrow">知识 × 轻新闻</p>
+          <h1>同题脚本对照</h1>
+          <p class="intro">同一组选题素材，两种写法。对比片头、知识解释和画面安排，点段落编号可回查信源。</p>
+        </div>
+        <div class="hero-count"><div><strong>3</strong><small>选题</small></div><div><strong>6</strong><small>完整脚本</small></div></div>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="toolbar">
+      <nav class="topic-nav" aria-label="选择选题"><a href="#world-model">世界模型</a><a href="#nvidia">英伟达董事会</a><a href="#proactive-ai">主动式 AI</a></nav>
+      <div class="controls" id="controls" hidden>
+        <label><input type="checkbox" id="blind"> 隐藏写法</label>
+        <label><input type="checkbox" id="voice-only"> 仅看口播</label>
+      </div>
+    </div>
+
+    <section class="topic" id="world-model" aria-labelledby="world-model-title">
+      <div class="topic-heading">
+        <div><h2 id="world-model-title">李飞飞谈世界模型：AI 会造一个世界，就会自己变强吗？</h2><p>让 AI 模拟空间，和让 AI 改进自己的研究方法，是怎样的两件事？</p></div>
+        <a class="fact-jump" href="#world-model-sources">查看共用事实与信源</a>
+      </div>
+      <div class="pair">
+      <article class="draft" aria-labelledby="world-model-A-title">
+        <header class="draft-header">
+          <div class="draft-label"><span class="letter">稿 A</span><span class="method">video-director 实验稿</span><span class="meta">01:45 计划时长</span></div>
+          <h3 id="world-model-A-title">转到杯子背后，AI 还能接上吗？</h3>
+          <p class="angle">按 video-director 的一个常量、一个 hero moment 和读者节奏写作。用同一只红杯完成从文本预测、空间预测到改进循环的视觉演示，结尾回扣开场钩子。</p>
+        </header>
+        <ol class="beats">
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:00–00:10</span></div>
+            <p class="voice">一只杯子，能测出 AI 到底懂不懂世界吗？先别问它会不会聊天。把镜头转到杯子背后，它还能不能让世界接得上。</p>
+            <p class="visual"><strong>画面</strong>静音也可读的大字“转到杯子背后，AI 还接得上吗？”压在红杯近景上。镜头立即开始绕杯。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:10–00:22</span><span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a></span></div>
+            <p class="voice">大模型先学的是文字的续写。世界模型瞄准的是另一个续写：在空间里，下一眼会看见什么。在时间里，下一秒会发生什么。</p>
+            <p class="visual"><strong>画面</strong>红杯旁依次出现两条轨道“下一句”“下一眼、下一秒”。文字轨道向前延伸，空间轨道绕到杯背。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:22–00:35</span><span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a></span></div>
+            <p class="voice">World Labs 的 Atlas 把文字、照片、视频和 3D 放进共享的空间上下文。它宣称要做三件事：生成世界，重建世界，模拟世界怎样变化。</p>
+            <p class="visual"><strong>画面</strong>四种输入像投影一样落在杯子周围，形成一个带深度的厨房。三次清晰切换，每次只高亮一个动作。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:35–00:48</span><span class="refs"><a href="#world-model-source-2" aria-label="信源 2，Marble: A Multimodal World Model">2</a></span></div>
+            <p class="voice">Marble 可以把一张图变成可探索的三维场景。人能换个角度看，也能编辑这个空间。这就像把照片里的厨房搭成一套片场。</p>
+            <p class="visual"><strong>画面</strong>平面照片沿边缘翻成厨房布景。镜头穿过门框、绕过桌角，最后将红杯拖到另一侧。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:48–01:00</span><span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a><a href="#world-model-source-2" aria-label="信源 2，Marble: A Multimodal World Model">2</a></span></div>
+            <p class="voice">转折也在这里。补全不是发现。只有一张照片时，杯背后的门、走廊和光线，很多是模型根据已有知识猜出来的。猜得连贯，不等于那是现实。</p>
+            <p class="visual"><strong>画面</strong>厨房突然停住。未被相机看见的区域显示为半透明线框，先出现三个不同的合理版本，再收回一个版本并标“推断”。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:00–01:12</span><span class="refs"><a href="#world-model-source-3" aria-label="信源 3，Jeff Dean 与李飞飞对谈逐字稿（附公开视频）">3</a><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></div>
+            <p class="voice">李飞飞在斯坦福说，视觉和生成模型汇到一起，生成终于可以走出文字。可从一张照片走进一个空间，离 AI 越改越会改，还有一个问题。</p>
+            <p class="visual"><strong>画面</strong>镜头从厨房快速拉远，红杯缩成一个点，再进入一张实验白板。音乐加速，问题占满画面。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:12–01:28</span><span class="refs"><a href="#world-model-source-4" aria-label="信源 4，What is Recursive Self-Improvement (RSI)?">4</a><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></div>
+            <p class="voice">模型自己跑实验，让一个指标变好，叫自我改进。做递归自我改进，还得让负责提出下一轮方案的系统也变强。李飞飞和杰夫·迪恩在对谈里划开了这条线。</p>
+            <p class="visual"><strong>画面</strong>Hero moment。实验卡以越来越短间隔飞入，四步循环“提出→实验→评估→改进提出者”最后一格点亮。随后所有卡片刹停。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:28–01:45</span><span class="refs"><a href="#world-model-source-3" aria-label="信源 3，Jeff Dean 与李飞飞对谈逐字稿（附公开视频）">3</a><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a></span></div>
+            <p class="voice">而且循环不会无限快。训练、计算、存储和评估都要经过真实机器。回到那只杯子：世界模型在考 AI 能否接住世界，RSI 在考 AI 能否接住自己的改进。下次看到演示，就分别问这两道题。</p>
+            <p class="visual"><strong>画面</strong>实验白板折回为最初的厨房。镜头绕到红杯背后，世界稳定接上。画面留下两问“接住世界？接住改进？”</p>
+          </li>
+        </ol>
+        <footer class="draft-footer"><button class="copy" type="button" hidden>复制口播</button></footer>
+      </article>
+
+      <article class="draft" aria-labelledby="world-model-B-title">
+        <header class="draft-header">
+          <div class="draft-label"><span class="letter">稿 B</span><span class="method">my-aigc 基线</span><span class="meta">01:45 计划时长</span></div>
+          <h3 id="world-model-B-title">AI 看懂世界，和 AI 学会改进自己</h3>
+          <p class="angle">遵循 my-aigc 的因果链。先澄清世界模型的能力边界，再用李飞飞与 Jeff Dean 的对话拆开自我改进和 RSI，最后回到一个可检验的问题。</p>
+        </header>
+        <ol class="beats">
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:00–00:12</span><span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></div>
+            <p class="voice">李飞飞做世界模型，也和杰夫·迪恩讨论 AI 自我改进。一个问题是，AI 怎么理解周围的世界。另一个是，它能不能改进自己的学习方法？</p>
+            <p class="visual"><strong>画面</strong>一张餐桌照片被分成两半。左半浮出“看懂世界”，右半浮出“改进自己”。中央保留同一个红色咖啡杯。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:12–00:25</span><span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a></span></div>
+            <p class="voice">大语言模型擅长预测后面的文字。世界模型要处理的是空间和时间：你绕到杯子背后，会看见什么？推一下杯子，它又会怎样？</p>
+            <p class="visual"><strong>画面</strong>文字流变成厨房平面图。镜头绕过红杯，杯子背面和桌后椅子逐渐显形。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:25–00:39</span><span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a></span></div>
+            <p class="voice">World Labs 的 Atlas 可以把文字、照片、视频和三维场景作为输入。它可以生成一个空间，重建拍到的空间，或模拟空间里的变化。</p>
+            <p class="visual"><strong>画面</strong>四张输入卡片“文字、照片、视频、3D”汇入透明厨房。三个出口依次亮起“生成、重建、模拟”。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:39–00:52</span><span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a></span></div>
+            <p class="voice">但一张照片看不见门后。Atlas 会猜一种合理的布局。官方也说明了这一点：补出来的房间可以很连贯，实际的房间可能长得不一样。</p>
+            <p class="visual"><strong>画面</strong>镜头转到厨房背面，未知区域先显示虚线，随后生成一扇门。门上小字“未见区域为推断”。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:52–01:06</span><span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a><a href="#world-model-source-2" aria-label="信源 2，Marble: A Multimodal World Model">2</a><a href="#world-model-source-3" aria-label="信源 3，Jeff Dean 与李飞飞对谈逐字稿（附公开视频）">3</a><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></div>
+            <p class="voice">李飞飞在斯坦福的对谈里说，视觉和生成模型汇到一起，让生成走出了文字。也就是说，一段描述可以变成一间能走进去、能编辑的虚拟厨房。</p>
+            <p class="visual"><strong>画面</strong>字幕“文字 → 空间”从桌面抬起。观众视角走进同一间厨房，红杯变成可拖动的 3D 物体。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:06–01:20</span><span class="refs"><a href="#world-model-source-4" aria-label="信源 4，What is Recursive Self-Improvement (RSI)?">4</a><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></div>
+            <p class="voice">再看递归自我改进，也就是 RSI。让 AI 自动试各种方案，把核磁影像识别做得更准，是自我改进。如果连提出下一轮实验的系统也变强，才迈进了递归。</p>
+            <p class="visual"><strong>画面</strong>两个并列实验台。左边只让“识别率”数字上升。右边的“提出实验”机器人也替换自己的工具箱。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:20–01:33</span><span class="refs"><a href="#world-model-source-4" aria-label="信源 4，What is Recursive Self-Improvement (RSI)?">4</a><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></div>
+            <p class="voice">要分辨这两种情况，问一句：变好的是某个任务的成绩，还是那个负责想办法、做实验、验证结果的系统？下一轮能不能换一种更好的做法？</p>
+            <p class="visual"><strong>画面</strong>一个检查清单落下，依次打钩“提出”“实验”“评估”“改进提出者”。前三项亮绿，第四项悬空。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:33–01:45</span><span class="refs"><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></div>
+            <p class="voice">迪恩提醒，训练和验证都要花真实的时间。回到这间厨房：世界模型在学怎么模拟世界，RSI 问的是，AI 能不能越改越会改。</p>
+            <p class="visual"><strong>画面</strong>红杯回到最初餐桌。左侧是可探索的厨房，右侧是实验循环。两个画面同时减速，定格在问题“它真的学会了什么？”</p>
+          </li>
+        </ol>
+        <footer class="draft-footer"><button class="copy" type="button" hidden>复制口播</button></footer>
+      </article>
+      </div>
+      <section class="review" aria-labelledby="world-model-review">
+        <h3 id="world-model-review">两稿的编排差异</h3>
+        <dl>
+          <div><dt>my-aigc 基线</dt><dd>先拆开两个问题，再用 Atlas 和核磁影像实验分别解释。即使只听口播，也能跟上概念。</dd></div>
+          <div><dt>video-director 实验稿</dt><dd>让观众先绕杯子、看到模型补全空间，再用 72 秒处的实验循环把 RSI 演出来，最后回到杯子。</dd></div>
+          <div class="full"><dt>取舍</dt><dd>基线口播先给框架。实验稿很快开始演示，但需要把同一空间里三个合理的补全结果做出来，观众才看得到“合理”与“真实”的差异。</dd></div>
+        </dl>
+        <small>本稿采用的规则：用同一只红杯贯穿，让它先是照片里的物件，再成为可交互的空间对象，最后回到片头。开场三秒用画面和大字提出问题。中段用多种补全方案把推断与事实区分开。在 72–88 秒用一个实验循环做全片唯一的视觉高潮，之后回到训练与评估的时间成本。</small>
+        <div class="skill-meta"><a href="https://github.com/win4r/video-director/blob/02d1912ab251bf5235b45e8e7aad81b4bc786b15/video-director/SKILL.md" target="_blank" rel="noopener noreferrer">查看 video-director 源码</a> · MIT · <code>02d1912ab251</code></div>
+      </section>
+      <details class="evidence" id="world-model-sources">
+        <summary>共用事实与信源</summary>
+        <div class="evidence-body">
+          <div><h3>事实与边界</h3><ul class="facts"><li>World Labs 把世界模型描述为能够生成、重建和模拟世界，并理解世界如何呈现、行为和演化的模型。<span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a></span></li><li>World Labs 的 Atlas 同时处理文本、图像、视频和 3D，并以共享空间上下文生成后续内容。<span class="refs"><a href="#world-model-source-1" aria-label="信源 1，Atlas: A World Model for Spatial Intelligence">1</a></span></li><li>World Labs 早期产品 Marble 可从文本、图像、视频或粗略 3D 布局生成和编辑 3D 世界。<span class="refs"><a href="#world-model-source-2" aria-label="信源 2，Marble: A Multimodal World Model">2</a></span></li><li>RSI 的关键是系统连提出下一轮改进方案的基础系统也得到改进，区别于只把某个可测目标越调越好。<span class="refs"><a href="#world-model-source-4" aria-label="信源 4，What is Recursive Self-Improvement (RSI)?">4</a><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></li><li>Jeff Dean 在与李飞飞的公开对谈中说，训练、计算、存储和评估等物理过程使改进循环不可能无限加速。<span class="refs"><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></li><li>李飞飞在 10 月 28 日的 Stanford HAI 对谈中说，计算机视觉和生成模型的汇合，让生成可以超出文字，这是她创办 World Labs 时看见的机会。<span class="refs"><a href="#world-model-source-3" aria-label="信源 3，Jeff Dean 与李飞飞对谈逐字稿（附公开视频）">3</a><a href="#world-model-source-5" aria-label="信源 5，AI’s Future Is Still a Choice：10 月 28 日大会回顾">5</a></span></li></ul></div>
+          <div><h3>原文链接</h3><ol class="source-list"><li id="world-model-source-1" value="1"><a href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener noreferrer">Atlas: A World Model for Spatial Intelligence</a><small>World Labs · 2026-09-01</small></li><li id="world-model-source-2" value="2"><a href="https://www.worldlabs.ai/blog/marble-world-model" target="_blank" rel="noopener noreferrer">Marble: A Multimodal World Model</a><small>World Labs · 2025-11-12</small></li><li id="world-model-source-3" value="3"><a href="https://ceointerviews.ai/interview/3197192/" target="_blank" rel="noopener noreferrer">Jeff Dean 与李飞飞对谈逐字稿（附公开视频）</a><small>Stanford HAI event transcript</small></li><li id="world-model-source-4" value="4"><a href="https://hai.stanford.edu/ai-definitions/what-is-recursive-self-improvement" target="_blank" rel="noopener noreferrer">What is Recursive Self-Improvement (RSI)?</a><small>Stanford Human-Centered Artificial Intelligence · 2026</small></li><li id="world-model-source-5" value="5"><a href="https://hai.stanford.edu/news/ais-future-is-still-a-choice" target="_blank" rel="noopener noreferrer">AI’s Future Is Still a Choice：10 月 28 日大会回顾</a><small>Stanford HAI · 2026-11-18</small></li></ol></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="topic" id="nvidia" aria-labelledby="nvidia-title">
+      <div class="topic-heading">
+        <div><h2 id="nvidia-title">黄仁勋 11 天去而复返，英伟达 CEO 谁说了算？</h2><p>从婚外情风波到复任，董事会、股东和特朗普分别能做什么？</p></div>
+        <a class="fact-jump" href="#nvidia-sources">查看共用事实与信源</a>
+      </div>
+      <div class="pair">
+      <article class="draft" aria-labelledby="nvidia-A-title">
+        <header class="draft-header">
+          <div class="draft-label"><span class="letter">稿 A</span><span class="method">my-aigc 基线</span><span class="meta">01:36 计划时长</span></div>
+          <h3 id="nvidia-A-title">一把 CEO 椅子，三种力量</h3>
+          <p class="angle">用连续事件解释董事会、股东和总统的权力边界。遵循 my-aigc 的因果链和首尾回扣。</p>
+        </header>
+        <ol class="beats">
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:00–00:12</span><span class="refs"><a href="#nvidia-source-1" aria-label="信源 1，NVIDIA Corporation Form 8-K，最早事件日期 2026-11-11">1</a><a href="#nvidia-source-2" aria-label="信源 2，NVIDIA 8-K：11 月 22 日董事会恢复黄仁勋职务">2</a><a href="#nvidia-source-3" aria-label="信源 3，美联社：特朗普支持黄仁勋回归">3</a></span></div>
+            <p class="voice">黄仁勋从辞去英伟达 CEO 到恢复职务，只隔了十一天。同一把椅子，董事会、股东和特朗普，都在施加影响。最后谁能拍板？</p>
+            <p class="visual"><strong>画面</strong>一把写着 CEO 的椅子，左侧是董事会圆桌，右侧是股东图标，上方是白宫剪影。11 天倒计时翻页。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:12–00:25</span><span class="refs"><a href="#nvidia-source-1" aria-label="信源 1，NVIDIA Corporation Form 8-K，最早事件日期 2026-11-11">1</a><a href="#nvidia-source-2" aria-label="信源 2，NVIDIA 8-K：11 月 22 日董事会恢复黄仁勋职务">2</a><a href="#nvidia-source-4" aria-label="信源 4，Nvidia board reinstates Jensen Huang as CEO">4</a><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a></span></div>
+            <p class="voice">美联社报道，黄仁勋承认有过婚外情。英伟达的文件记了两个日子：十一日接受辞职，二十二日恢复职务。复任公告是二十三日发的。</p>
+            <p class="visual"><strong>画面</strong>两份 8-K 并排，时间线上用实心点标 11 日离任、22 日复职，虚线标 23 日发布公告。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:25–00:39</span><span class="refs"><a href="#nvidia-source-1" aria-label="信源 1，NVIDIA Corporation Form 8-K，最早事件日期 2026-11-11">1</a><a href="#nvidia-source-7" aria-label="信源 7，英伟达公司章程，第 15、28、29 节">7</a></span></div>
+            <p class="voice">翻开英伟达的公司章程就知道，董事会可以任命或撤换高管。过渡期间，财务总监科莱特·克雷斯兼任临时 CEO。这也是董事会的安排。</p>
+            <p class="visual"><strong>画面</strong>框出章程第 28、29 节，一张“临时 CEO”名牌摆进圆桌。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:39–00:53</span><span class="refs"><a href="#nvidia-source-5" aria-label="信源 5，路透社：特朗普方面的沟通与英伟达董事会决定">5</a><a href="#nvidia-source-7" aria-label="信源 7，英伟达公司章程，第 15、28、29 节">7</a></span></div>
+            <p class="voice">那股东呢？股东投票选董事。平时也能买卖股票、公开表达意见。当换帅影响到客户和员工，董事会就得把这些后果一起算进去。</p>
+            <p class="visual"><strong>画面</strong>股东选票进入董事会，股价曲线、员工工牌和客户芯片订单汇成压力箭头。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:53–01:08</span><span class="refs"><a href="#nvidia-source-3" aria-label="信源 3，美联社：特朗普支持黄仁勋回归">3</a><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a></span></div>
+            <p class="voice">特朗普公开支持黄仁勋回归。英伟达也确认，董事会收到过美国政府高层的意见。政府可以影响它对风险的判断，最后的表决仍由董事会完成。</p>
+            <p class="visual"><strong>画面</strong>用美联社公开报道标题和英伟达公告画两条并行时间线，内容分别标注为“公开表态”和“公司程序”。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:08–01:23</span><span class="refs"><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a></span></div>
+            <p class="voice">二十三日的公告同时写了两件事：董事会收到了政府方面的意见，也一致同意复任。第一件事告诉你谁影响了决策，第二件才告诉你谁作了决定。</p>
+            <p class="visual"><strong>画面</strong>在同一份公告卡上，先框出“政府方面意见”，再框出“一致通过复任”。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:23–01:36</span><span class="refs"><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a><a href="#nvidia-source-7" aria-label="信源 7，英伟达公司章程，第 15、28、29 节">7</a></span></div>
+            <p class="voice">所以，最后把黄仁勋放回这把椅子的是董事会。股东能改变董事会面对的压力，政府能影响它面对的约束。三股力量，三种权力。</p>
+            <p class="visual"><strong>画面</strong>回到片头 CEO 椅子。董事会落笔，股东和政府分别标注“激励与压力”“外部约束”。</p>
+          </li>
+        </ol>
+        <footer class="draft-footer"><button class="copy" type="button" hidden>复制口播</button></footer>
+      </article>
+
+      <article class="draft" aria-labelledby="nvidia-B-title">
+        <header class="draft-header">
+          <div class="draft-label"><span class="letter">稿 B</span><span class="method">YouTube Agent Skill / yt-script 实验稿</span><span class="meta">01:36 计划时长</span></div>
+          <h3 id="nvidia-B-title">特朗普支持复任，为什么还要董事会点头？</h3>
+          <p class="angle">采用 yt-script 的“标题承诺→不可关闭的问题→明确兑现”结构，把热点压进一个可复述的公司治理问题。</p>
+        </header>
+        <ol class="beats">
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:00–00:12</span><span class="refs"><a href="#nvidia-source-2" aria-label="信源 2，NVIDIA 8-K：11 月 22 日董事会恢复黄仁勋职务">2</a><a href="#nvidia-source-3" aria-label="信源 3，美联社：特朗普支持黄仁勋回归">3</a></span></div>
+            <p class="voice">特朗普都公开支持了，黄仁勋为什么还必须等董事会点头？11 天的去而复返，刚好把一家上市公司的权力地图摊开了。</p>
+            <p class="visual"><strong>画面</strong>特朗普发言截图风格卡片滑入，随即被一枚“董事会决议”印章盖住。屏幕出现问题“谁能任命 CEO？”。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:12–00:25</span><span class="refs"><a href="#nvidia-source-1" aria-label="信源 1，NVIDIA Corporation Form 8-K，最早事件日期 2026-11-11">1</a><a href="#nvidia-source-2" aria-label="信源 2，NVIDIA 8-K：11 月 22 日董事会恢复黄仁勋职务">2</a><a href="#nvidia-source-4" aria-label="信源 4，Nvidia board reinstates Jensen Huang as CEO">4</a><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a></span></div>
+            <p class="voice">美联社报道，黄仁勋承认婚外情。职位怎么变，要看英伟达的正式文件：十一日接受辞职，二十二日恢复职务，二十三日对外公告。</p>
+            <p class="visual"><strong>画面</strong>从美联社报道缩到两份 8-K，时间线区分内部决定与对外公告。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:25–00:40</span><span class="refs"><a href="#nvidia-source-7" aria-label="信源 7，英伟达公司章程，第 15、28、29 节">7</a></span></div>
+            <p class="voice">你买了英伟达的股票，能投票选董事。做了董事，才进入那张负责任免高管的桌子。英伟达的章程写得很清楚：填补空缺，是董事会的权限。</p>
+            <p class="visual"><strong>画面</strong>一张委托链动画，股东选出董事会，董事会选择 CEO。CEO 回归节点高亮。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:40–00:54</span><span class="refs"><a href="#nvidia-source-5" aria-label="信源 5，路透社：特朗普方面的沟通与英伟达董事会决定">5</a><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a></span></div>
+            <p class="voice">但董事会也要回答一堆外部问题。股东关心公司值多少钱，客户关心芯片会不会照常供货，政府关心出口管制和国家安全。</p>
+            <p class="visual"><strong>画面</strong>董事会桌中央出现四张风险卡，分别是价值、连续性、合规、国家安全。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:54–01:09</span><span class="refs"><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a></span></div>
+            <p class="voice">所以，总统公开支持有分量。英伟达说，来自政府高层的意见让董事会对相关风险作出了判断。接下来，董事会才一致投票，让黄仁勋复任。</p>
+            <p class="visual"><strong>画面</strong>公告上的“政府意见”进入评估栏，随后独立出现“一致通过”表决卡，两处文字均标明来自英伟达。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:09–01:23</span><span class="refs"><a href="#nvidia-source-3" aria-label="信源 3，美联社：特朗普支持黄仁勋回归">3</a><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a></span></div>
+            <p class="voice">试着用这张图读下一条新闻。看到白宫说“支持”，把它放在影响决策那一栏。看到公司披露董事会表决，再把它放进任免记录。</p>
+            <p class="visual"><strong>画面</strong>屏幕出现“影响决策”“办理任免”两个区域，白宫发言和公司披露分别滑入。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:23–01:36</span><span class="refs"><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a><a href="#nvidia-source-7" aria-label="信源 7，英伟达公司章程，第 15、28、29 节">7</a></span></div>
+            <p class="voice">回到开头：特朗普可以公开支持，股东可以换董事。负责把黄仁勋请回 CEO 椅子的，是那张董事会桌子。</p>
+            <p class="visual"><strong>画面</strong>片头问题被回答，董事会圆桌按下 CEO 椅子旁的开关，三个外部力量留在画面外围。</p>
+          </li>
+        </ol>
+        <footer class="draft-footer"><button class="copy" type="button" hidden>复制口播</button></footer>
+      </article>
+      </div>
+      <section class="review" aria-labelledby="nvidia-review">
+        <h3 id="nvidia-review">两稿的编排差异</h3>
+        <dl>
+          <div><dt>my-aigc 基线</dt><dd>从两份 8-K 的日期走到任免、股东影响和政府意见，着重交代克雷斯在过渡期的角色。</dd></div>
+          <div><dt>YouTube Agent Skill / yt-script 实验稿</dt><dd>开头直接把特朗普的表态和董事会的决定撞在一起。用两栏图教观众怎样读下一条公司新闻。</dd></div>
+          <div class="full"><dt>取舍</dt><dd>基线保留更多事件经过。实验稿靠一个问题拉住全篇，需要观众知道特朗普已公开支持复任。</dd></div>
+        </dl>
+        <small>本稿采用的规则：先用片头兑现标题、留下问题、证明片子有答案的三条件设计开场。正文每段配一个可见画面，而非只给口播。把权益相关者放进同一张决策链，最后明确兑现片头问题。该 Skill 的 hookscore 只面向英文词法，未把分数套用到中文脚本。</small>
+        <div class="skill-meta"><a href="https://github.com/Jakeschincariol/youtube-agent-skill/tree/a2feb2104981a375ffd4f87ee04f4f5344ac43c6/skills/yt-script" target="_blank" rel="noopener noreferrer">查看 YouTube Agent Skill / yt-script 源码</a> · MIT · <code>a2feb2104981</code></div>
+      </section>
+      <details class="evidence" id="nvidia-sources">
+        <summary>共用事实与信源</summary>
+        <div class="evidence-body">
+          <div><h3>事实与边界</h3><ul class="facts"><li>美联社报道，黄仁勋承认有过婚外情。该报道为事件背景，公司提交的 8-K 用于核对任免。<span class="refs"><a href="#nvidia-source-4" aria-label="信源 4，Nvidia board reinstates Jensen Huang as CEO">4</a></span></li><li>两份 8-K 披露：董事会在 11 月 11 日接受黄仁勋辞职，11 月 22 日恢复他总裁、CEO 和董事三项职务。公司分别于 12 日和 23 日对外公告。<span class="refs"><a href="#nvidia-source-1" aria-label="信源 1，NVIDIA Corporation Form 8-K，最早事件日期 2026-11-11">1</a><a href="#nvidia-source-2" aria-label="信源 2，NVIDIA 8-K：11 月 22 日董事会恢复黄仁勋职务">2</a><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a></span></li><li>科莱特·克雷斯在过渡期兼任临时 CEO。黄仁勋复任后，她继续担任执行副总裁和 CFO。<span class="refs"><a href="#nvidia-source-1" aria-label="信源 1，NVIDIA Corporation Form 8-K，最早事件日期 2026-11-11">1</a><a href="#nvidia-source-2" aria-label="信源 2，NVIDIA 8-K：11 月 22 日董事会恢复黄仁勋职务">2</a></span></li><li>特朗普公开支持黄仁勋回归。英伟达公告确认董事会收到美国政府高层意见，并一致表决恢复他的职务。<span class="refs"><a href="#nvidia-source-3" aria-label="信源 3，美联社：特朗普支持黄仁勋回归">3</a><a href="#nvidia-source-5" aria-label="信源 5，路透社：特朗普方面的沟通与英伟达董事会决定">5</a><a href="#nvidia-source-6" aria-label="信源 6，英伟达公告：董事会一致表决复任，期间收到美国政府高层意见">6</a></span></li><li>英伟达章程规定，公司股东投票选举董事，董事会可以任命、撤换高管和填补高管空缺。<span class="refs"><a href="#nvidia-source-7" aria-label="信源 7，英伟达公司章程，第 15、28、29 节">7</a></span></li></ul></div>
+          <div><h3>原文链接</h3><ol class="source-list"><li id="nvidia-source-1" value="1"><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm" target="_blank" rel="noopener noreferrer">NVIDIA Corporation Form 8-K，最早事件日期 2026-11-11</a><small>U.S. Securities and Exchange Commission · 2026-11-12</small></li><li id="nvidia-source-2" value="2"><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm" target="_blank" rel="noopener noreferrer">NVIDIA 8-K：11 月 22 日董事会恢复黄仁勋职务</a><small>U.S. Securities and Exchange Commission · 2026-11-23</small></li><li id="nvidia-source-3" value="3"><a href="https://apnews.com/article/nvidia-artificial-intelligence-ai-jensen-huang-202e72d0c05646479e96a4936620b983" target="_blank" rel="noopener noreferrer">美联社：特朗普支持黄仁勋回归</a><small>Associated Press · 2026-11-16</small></li><li id="nvidia-source-4" value="4"><a href="https://apnews.com/article/nvidia-jensen-huang-39d4b34ffaa867b4e669893b5fd5028f" target="_blank" rel="noopener noreferrer">Nvidia board reinstates Jensen Huang as CEO</a><small>Associated Press · 2026-11-23</small></li><li id="nvidia-source-5" value="5"><a href="https://live.euronext.com/en/financial-news/huang-returns-nvidia-ceo-after-trump-intervention-abrupt-board-reversal" target="_blank" rel="noopener noreferrer">路透社：特朗普方面的沟通与英伟达董事会决定</a><small>Reuters via Euronext · 2026-11-23</small></li><li id="nvidia-source-6" value="6"><a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director" target="_blank" rel="noopener noreferrer">英伟达公告：董事会一致表决复任，期间收到美国政府高层意见</a><small>NVIDIA Newsroom · 2026-11-23</small></li><li id="nvidia-source-7" value="7"><a href="https://s201.q4cdn.com/141608511/files/doc_downloads/governance_documents/2024/03/NVIDIA-Amended-and-Restated-Bylaws-March-12-2024.pdf" target="_blank" rel="noopener noreferrer">英伟达公司章程，第 15、28、29 节</a><small>NVIDIA Investor Relations · 2024-03-12</small></li></ol></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="topic" id="proactive-ai" aria-labelledby="proactive-ai-title">
+      <div class="topic-heading">
+        <div><h2 id="proactive-ai-title">AI 为什么会在你开口前开始工作？</h2><p>从聊天机器人变成主动式个人助理，到底多了哪些可验证的能力，又该在哪一步把决定权留给人？</p></div>
+        <a class="fact-jump" href="#proactive-ai-sources">查看共用事实与信源</a>
+      </div>
+      <div class="pair">
+      <article class="draft" aria-labelledby="proactive-ai-A-title">
+        <header class="draft-header">
+          <div class="draft-label"><span class="letter">稿 A</span><span class="method">meshcode / video-script 实验稿</span><span class="meta">01:40 计划时长</span></div>
+          <h3 id="proactive-ai-A-title">一场改期的会议，怎么考出主动式 AI</h3>
+          <p class="angle">按 video-script 的冷开场和节奏检查点，把抽象类别变成一个‘改期会议’的可见场景，先给判别法再带入新闻产品。</p>
+        </header>
+        <ol class="beats">
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:00–00:10</span></div>
+            <p class="voice">下午三点的会议突然提前了。你还没打开聊天框，AI 就提醒你：留给客户演示准备的两小时，只剩四十分钟。</p>
+            <p class="visual"><strong>画面</strong>标注“情境示例”。下午三点的会议块向前移动，挤掉一部分客户演示准备时间。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:10–00:22</span><span class="refs"><a href="#proactive-ai-source-1" aria-label="信源 1，Introducing Muse: The World’s First Personal AI Agent Built for Everyone">1</a><a href="#proactive-ai-source-5" aria-label="信源 5，What Is Today? An AI Personal Agent for Your Whole Day">5</a></span></div>
+            <p class="voice">如果它接下来要帮忙，先得有四把钥匙：记忆、触发条件、执行权限，还有最后一把，发出去之前谁来确认？</p>
+            <p class="visual"><strong>画面</strong>四把钥匙插入透明控制台，前三把点亮，第四把由手握住。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:22–00:37</span><span class="refs"><a href="#proactive-ai-source-5" aria-label="信源 5，What Is Today? An AI Personal Agent for Your Whole Day">5</a></span></div>
+            <p class="voice">记忆，让它知道这位客户很重要。触发，让它看见会议改期。Today 把这两件事叫作可查看的长期记忆和主动信号。它的说法是，外部动作仍要等确认。</p>
+            <p class="visual"><strong>画面</strong>联系人卡标注‘周五前发方案’，日历变更像一颗球撞进计划板，系统生成两种改期草案并停在确认前。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:37–00:52</span><span class="refs"><a href="#proactive-ai-source-1" aria-label="信源 1，Introducing Muse: The World’s First Personal AI Agent Built for Everyone">1</a></span></div>
+            <p class="voice">有了执行权限，它可以继续查空档、拟邮件。Meta 说 Muse 用一台独立虚拟机跨应用做事，碰到发邮件、下单这类动作，会停下来请你批准。</p>
+            <p class="visual"><strong>画面</strong>隔离的虚拟电脑打开浏览器、查找空档、填好邮件草稿，画面冻结在‘需要你的批准’卡片。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:52–01:07</span><span class="refs"><a href="#proactive-ai-source-2" aria-label="信源 2，Introducing Grok Bot">2</a><a href="#proactive-ai-source-6" aria-label="信源 6，WorkBuddy">6</a></span></div>
+            <p class="voice">Grok Bot 和腾讯 WorkBuddy 更像接活的同事。一个用云端电脑在不同应用里做事，一个接到办公任务，按步骤交付文档。会执行，是其中一把钥匙。</p>
+            <p class="visual"><strong>画面</strong>同一张会议冲突卡分身成研究员、日程员、文档员三个小角色，分别交回信息、空档和成品简报。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:07–01:21</span><span class="refs"><a href="#proactive-ai-source-3" aria-label="信源 3，Automations">3</a><a href="#proactive-ai-source-4" aria-label="信源 4，OpenClaw repository">4</a></span></div>
+            <p class="voice">那什么时候开始？小龙虾 OpenClaw 可以按你设置的时间运行。比如每天九点整理一次收件箱，到了九点才开始。这就是一种最容易看懂的触发。</p>
+            <p class="visual"><strong>画面</strong>闹钟触发，OpenClaw 从休眠醒来，读取‘每天九点整理收件箱’指令后开始工作。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:21–01:34</span><span class="refs"><a href="#proactive-ai-source-1" aria-label="信源 1，Introducing Muse: The World’s First Personal AI Agent Built for Everyone">1</a><a href="#proactive-ai-source-5" aria-label="信源 5，What Is Today? An AI Personal Agent for Your Whole Day">5</a></span></div>
+            <p class="voice">现在回到那场提前的会议。AI 把冲突、空档和一封草稿都摆到你眼前。要调谁的日程、给客户发哪一版，让你转动最后一把钥匙。</p>
+            <p class="visual"><strong>画面</strong>屏幕列出两个可选空档和邮件草稿，手动确认后才演示发送。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:34–01:40</span></div>
+            <p class="voice">会自己做事，只是开始。知道什么时候停下来，才像助理。</p>
+            <p class="visual"><strong>画面</strong>镜头拉远，日历恢复平衡，开头的倒计时停止。</p>
+          </li>
+        </ol>
+        <footer class="draft-footer"><button class="copy" type="button" hidden>复制口播</button></footer>
+      </article>
+
+      <article class="draft" aria-labelledby="proactive-ai-B-title">
+        <header class="draft-header">
+          <div class="draft-label"><span class="letter">稿 B</span><span class="method">my-aigc 基线</span><span class="meta">01:40 计划时长</span></div>
+          <h3 id="proactive-ai-B-title">AI 助理怎么开始做下一件事</h3>
+          <p class="angle">按现有 my-aigc 的因果链写法，从‘回答’到‘主动’再到‘人保留最后决定’逐层解释。</p>
+        </header>
+        <ol class="beats">
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:00–00:12</span></div>
+            <p class="voice">你以为 AI 助理的升级，是回答得更像人。其实更大的变化是，它开始在你没开口时，先发现一件该做的事。</p>
+            <p class="visual"><strong>画面</strong>手机聊天框停住，日历中一场会议被拖到下午，另一边待办卡开始闪动。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:12–00:27</span><span class="refs"><a href="#proactive-ai-source-5" aria-label="信源 5，What Is Today? An AI Personal Agent for Your Whole Day">5</a></span></div>
+            <p class="voice">判断它有多主动，可以看四件事：记得什么，什么情况会启动，启动后能做什么，哪一步要你确认。它们经常一起出现，但谁先发起和谁有权限，是两道题。</p>
+            <p class="visual"><strong>画面</strong>四个实体物件依次落上桌面：记事本、日历变更牌、机械手、红色确认按钮。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:27–00:45</span><span class="refs"><a href="#proactive-ai-source-1" aria-label="信源 1，Introducing Muse: The World’s First Personal AI Agent Built for Everyone">1</a><a href="#proactive-ai-source-5" aria-label="信源 5，What Is Today? An AI Personal Agent for Your Whole Day">5</a></span></div>
+            <p class="voice">第一类产品把主动放在你的生活里。Muse 说它会在独立虚拟机里继续处理任务。Today 则把记忆、日程变化和确认后的邮件、日历操作连起来。</p>
+            <p class="visual"><strong>画面</strong>左屏是安全隔离的浏览器窗口整理行程，右屏是日历冲突被圈出，一封邮件停在‘发送前确认’按钮。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">00:45–01:02</span><span class="refs"><a href="#proactive-ai-source-2" aria-label="信源 2，Introducing Grok Bot">2</a><a href="#proactive-ai-source-6" aria-label="信源 6，WorkBuddy">6</a></span></div>
+            <p class="voice">到了工作场景，Grok Bot 说你把任务交给它，它能用云端电脑跨应用处理。腾讯 WorkBuddy 也把办公任务拆开执行，再交回一份文档或表格。</p>
+            <p class="visual"><strong>画面</strong>一张任务卡被分成检索、整理、写报告三条并行轨道，最终汇成一份可打开的报告。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:02–01:18</span><span class="refs"><a href="#proactive-ai-source-3" aria-label="信源 3，Automations">3</a><a href="#proactive-ai-source-4" aria-label="信源 4，OpenClaw repository">4</a></span></div>
+            <p class="voice">但自己做完和自己开始，是两种能力。比如小龙虾 OpenClaw，你可以给它设一个规则，每天早上九点启动，去整理有权访问的收件箱。</p>
+            <p class="visual"><strong>画面</strong>墙上时钟到九点，cron 触发器拉下一根绳子，助手才从待机状态亮起并读取收件箱。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:18–01:32</span><span class="refs"><a href="#proactive-ai-source-1" aria-label="信源 1，Introducing Muse: The World’s First Personal AI Agent Built for Everyone">1</a><a href="#proactive-ai-source-3" aria-label="信源 3，Automations">3</a><a href="#proactive-ai-source-5" aria-label="信源 5，What Is Today? An AI Personal Agent for Your Whole Day">5</a></span></div>
+            <p class="voice">所以，判断一个 AI 是不是真的主动，不要问它会不会自己发消息。问四件事：它记住什么，为什么现在行动，能碰哪些系统，哪一步必须由我点头。</p>
+            <p class="visual"><strong>画面</strong>开头的四件物品再次出现，最后只有红色确认按钮留在用户手边。</p>
+          </li>
+          <li class="beat">
+            <div class="beat-meta"><span class="beat-time">01:32–01:40</span></div>
+            <p class="voice">说到底，主动是它能早点发现和准备。最后这封邮件怎么发，仍然可以由你决定。</p>
+            <p class="visual"><strong>画面</strong>人按下确认按钮，助手递出已经准备好的日程方案，首尾回扣。</p>
+          </li>
+        </ol>
+        <footer class="draft-footer"><button class="copy" type="button" hidden>复制口播</button></footer>
+      </article>
+      </div>
+      <section class="review" aria-labelledby="proactive-ai-review">
+        <h3 id="proactive-ai-review">两稿的编排差异</h3>
+        <dl>
+          <div><dt>my-aigc 基线</dt><dd>依次走过生活、办公和开源自动化三个场景，先让观众理解“自己执行”与“自己启动”的差别。</dd></div>
+          <div><dt>meshcode / video-script 实验稿</dt><dd>用会议提前制造一个真实可想象的冲突，把五个产品带入同一场景，再用确认发送兑现开头。</dd></div>
+          <div class="full"><dt>取舍</dt><dd>实验稿更适合用日历和邮件动作演出来。基线对产品逐一交代得更多，脱离画面也能听懂。</dd></div>
+        </dl>
+        <small>本稿采用的规则：实验稿按冷开场、路线图、约 30 秒一次节奏变化、结尾兑现的问题组织。每段标出具体视觉动作，避免只有聊天界面。没有加入 CTA，因为这是一条知识新闻样稿。</small>
+        <div class="skill-meta"><a href="https://github.com/meshcode-ai/skills-video/blob/e6a7e82b11d40041ca7423ab1a346e416f08138a/video-script/SKILL.md" target="_blank" rel="noopener noreferrer">查看 meshcode / video-script 源码</a> · MIT · <code>e6a7e82b11d4</code></div>
+      </section>
+      <details class="evidence" id="proactive-ai-sources">
+        <summary>共用事实与信源</summary>
+        <div class="evidence-body">
+          <div><h3>事实与边界</h3><ul class="facts"><li>Meta 在 2026 年 9 月宣布 Muse 在美国开始上线。官方称它可在独立虚拟机里跨应用工作，发邮件或下单前会请用户批准。<span class="refs"><a href="#proactive-ai-source-1" aria-label="信源 1，Introducing Muse: The World’s First Personal AI Agent Built for Everyone">1</a></span></li><li>Grok Bot 在 2026 年 8 月向指定订阅用户开放 beta。官方称它在云端计算机跨应用工作，遇到需批准的动作会回来询问。<span class="refs"><a href="#proactive-ai-source-2" aria-label="信源 2，Introducing Grok Bot">2</a></span></li><li>OpenClaw 的官方自动化文档支持一次性或定期触发任务。它的主动性来自被设置的时间或事件触发，不能据此推断它自行理解所有目标。<span class="refs"><a href="#proactive-ai-source-3" aria-label="信源 3，Automations">3</a><a href="#proactive-ai-source-4" aria-label="信源 4，OpenClaw repository">4</a></span></li><li>Today 将产品定位为有可查看记忆、主动信号和跨应用执行的个人 AI，公开页称外部发送前等待确认。<span class="refs"><a href="#proactive-ai-source-5" aria-label="信源 5，What Is Today? An AI Personal Agent for Your Whole Day">5</a></span></li><li>腾讯云把 WorkBuddy 定位为办公工作台，称它可将指令拆为步骤、调用工具并交付文件，云端托管任务可以在关掉客户端后继续。<span class="refs"><a href="#proactive-ai-source-6" aria-label="信源 6，WorkBuddy">6</a></span></li><li>“小龙虾”在中文讨论中常指 OpenClaw，此处用其开源自动化能力举例。它和腾讯 WorkBuddy 是不同产品。<span class="refs"><a href="#proactive-ai-source-3" aria-label="信源 3，Automations">3</a><a href="#proactive-ai-source-6" aria-label="信源 6，WorkBuddy">6</a></span></li><li>接入方式、权限与审批来自官方说明。稿里的会议改期是说明交互的示例。<span class="refs"><a href="#proactive-ai-source-1" aria-label="信源 1，Introducing Muse: The World’s First Personal AI Agent Built for Everyone">1</a><a href="#proactive-ai-source-2" aria-label="信源 2，Introducing Grok Bot">2</a><a href="#proactive-ai-source-5" aria-label="信源 5，What Is Today? An AI Personal Agent for Your Whole Day">5</a><a href="#proactive-ai-source-6" aria-label="信源 6，WorkBuddy">6</a></span></li></ul></div>
+          <div><h3>原文链接</h3><ol class="source-list"><li id="proactive-ai-source-1" value="1"><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent" target="_blank" rel="noopener noreferrer">Introducing Muse: The World’s First Personal AI Agent Built for Everyone</a><small>Meta · 2026-09-08</small></li><li id="proactive-ai-source-2" value="2"><a href="https://x.ai/news/introducing-grok-bot" target="_blank" rel="noopener noreferrer">Introducing Grok Bot</a><small>xAI · 2026-08-11</small></li><li id="proactive-ai-source-3" value="3"><a href="https://docs.openclaw.ai/automation/cron-jobs" target="_blank" rel="noopener noreferrer">Automations</a><small>OpenClaw Docs</small></li><li id="proactive-ai-source-4" value="4"><a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">OpenClaw repository</a><small>OpenClaw</small></li><li id="proactive-ai-source-5" value="5"><a href="https://today.ai/articles/blog/what-is-today" target="_blank" rel="noopener noreferrer">What Is Today? An AI Personal Agent for Your Whole Day</a><small>Today</small></li><li id="proactive-ai-source-6" value="6"><a href="https://cloud.tencent.com/product/workbuddy" target="_blank" rel="noopener noreferrer">WorkBuddy</a><small>腾讯云</small></li></ol></div>
+        </div>
+      </details>
+    </section>
+    <footer class="site-footer"><p>每题由同一位写作 agent 使用同一事实素材池完成两版。一版沿用现有流程，一版采用该题指定的开源 Skill。分镜为画面设想，时间为计划值。每种外部 Skill 本轮只用于一个主题，稿件可用于同题对照，跨主题效果仍需复测。</p></footer>
+  </main>
+  <div id="status" class="sr-only" role="status"></div>
+  <script>
+    const topics = Array.from(document.querySelectorAll('.topic'));
+    const topicLinks = document.querySelectorAll('.topic-nav a');
+    const controls = document.getElementById('controls');
+    controls.hidden = false;
+
+    function syncTopic(scrollToHash) {
+      const target = document.getElementById(location.hash.slice(1));
+      const active = target?.closest('.topic') || topics[0];
+      topics.forEach(topic => { topic.hidden = topic !== active; });
+      topicLinks.forEach(link => {
+        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (target && target !== active) {
+        const details = target.closest('details');
+        if (details) details.open = true;
+      }
+      if (scrollToHash && target) target.scrollIntoView({ block: 'start' });
+    }
+
+    document.getElementById('blind').addEventListener('change', event => {
+      document.body.classList.toggle('blind', event.target.checked);
+    });
+    document.getElementById('voice-only').addEventListener('change', event => {
+      document.body.classList.toggle('voice-only', event.target.checked);
+    });
+    window.addEventListener('hashchange', () => syncTopic(true));
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        if (link.hash === location.hash) syncTopic(true);
+      });
+    });
+    syncTopic(Boolean(location.hash));
+
+    document.querySelectorAll('.copy').forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const draft = button.closest('.draft');
+        const paragraphs = Array.from(draft.querySelectorAll('.voice'), el => el.textContent.trim());
+        const text = [draft.querySelector('h3').textContent, ...paragraphs].join('\n\n');
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.style.position = 'fixed';
+          field.style.left = '-9999px';
+          document.body.append(field);
+          field.select();
+          copied = document.execCommand('copy');
+          field.remove();
+          button.focus();
+        }
+        const message = copied ? '已复制口播' : '请选中文本手动复制';
+        document.getElementById('status').textContent = message;
+        button.textContent = message;
+        setTimeout(() => { button.textContent = '复制口播'; }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>

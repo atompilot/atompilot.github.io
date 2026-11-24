@@ -1,5 +1,37 @@
 window.ATOM_SEARCH_INDEX = [
 {
+  "title": "同题脚本对照｜知识 × 轻新闻",
+  "type": "报告 · 脚本实验",
+  "summary": "三题六稿，比较开源写作 Skill 和现有脚本流程，附完整口播、分镜与信源。",
+  "keywords": "知识短片 轻新闻 脚本 口播 分镜 开源 Skill 对照",
+  "url": "/reports/2026/11/knowledge-video-script-comparison/",
+  "date": "2026-11-23"
+},
+{
+  "title": "李飞飞谈世界模型：AI 会造一个世界，就会自己变强吗？",
+  "type": "报告内主题 · 双稿对照",
+  "summary": "以 World Labs Atlas 和斯坦福对谈为例，讲清世界模型与递归自我改进。",
+  "keywords": "李飞飞 World Labs Atlas 世界模型 大语言模型 RSI 杰夫·迪恩",
+  "url": "/reports/2026/11/knowledge-video-script-comparison/#world-model",
+  "date": "2026-11-23"
+},
+{
+  "title": "黄仁勋 11 天去而复返，英伟达 CEO 谁说了算？",
+  "type": "报告内主题 · 双稿对照",
+  "summary": "对照两份 SEC 文件与英伟达公司章程，厘清董事会、股东、特朗普的角色。",
+  "keywords": "英伟达 NVIDIA 黄仁勋 董事会 特朗普 公司治理 CEO",
+  "url": "/reports/2026/11/knowledge-video-script-comparison/#nvidia",
+  "date": "2026-11-23"
+},
+{
+  "title": "AI 为什么会在你开口前开始工作？",
+  "type": "报告内主题 · 双稿对照",
+  "summary": "用会议改期解释主动式助手的记忆、触发、执行和确认。",
+  "keywords": "主动式AI Muse Grok Bot OpenClaw 小龙虾 Today AI WorkBuddy 个人助理",
+  "url": "/reports/2026/11/knowledge-video-script-comparison/#proactive-ai",
+  "date": "2026-11-23"
+},
+{
   "title": "给别人的软件打补丁：三条不变量",
   "type": "学习报告 · 原理短讲",
   "summary": "闭源软件天天更新，补丁能跟几十版靠三件事：锚点用原文不用行号、幂等靠自己写的标记而不是「pattern 还在不在」、落笔前先快照。附一个每次叠 841 字符、永不收敛的真实坑。",
