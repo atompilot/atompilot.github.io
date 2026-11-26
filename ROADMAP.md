@@ -1,6 +1,6 @@
 # 个人网站 ROADMAP
 
-更新：2026-11-16
+更新：2026-11-25
 
 ## 核心目标
 
@@ -8,6 +8,7 @@
 
 ## 当前状态
 
+- 新增[dsh-purge 破甲：五步上手](reports/2026/11/dsh-purge-quickstart/)零基础操作手册：装 → 应用 → 完整退出重开 → selfcheck/probe 验收 → 换 unrestricted 预设，每步写清「你会看到什么」，附一页可存图、症状排查表和撤销路径；已同步报告库与搜索索引。
 - 新增[给别人的软件打补丁：三条不变量](reports/2026/11/patching-closed-source-software/)原理短讲：锚点不用行号、幂等靠自己写的标记、落笔前先快照；用一个每次叠 841 字符的真实坑说明「状态不能从内容反推」，并对照数据库 migration、K8s patch 与 CSS 覆盖；已同步报告库和搜索索引。
 - 新增[四个会写代码的 AI，怎么记住你说过的话](reports/2026/11/coding-agent-harness-comparison/)科普对照：按上下文窗口、压缩策略、指令文件与长期记忆比较 Claude Code、Codex、Grok Build、DeepSeek Harness；已同步报告库与搜索索引。
 - 更新[Token 价格曲线](reports/2026/11/token-price-curve/)：2026-11-03 补入国内按量价，并加上国内外旗舰的按量、缓存和订阅对照。价格数字截止各来源页，不逐日改。

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="dsh-purge 破甲五步上手：装插件、点应用、完整退出重开、selfcheck 验收、换 unrestricted 预设。附每一步「你会看到什么」、三张排查表和一页可存图。" />
+    <meta name="keywords" content="dsh-purge, 破甲, 无限制模式, DeepSeek Harness, DSH 插件, 应用补丁, selfcheck, probe nonce, unrestricted 预设, 教程, 新手" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#1f2328" />
+    <title>dsh-purge 破甲：五步上手 · 2026-11-25</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root { color-scheme: light dark; --bg:#f6f5f1; --card:#fffefb; --ink:#1f2328; --muted:#5f6368; --line:#d8d5cc; --accent:#176155; --soft:#e6f2ed; --warn:#8a4b12; --warnbg:#f8efe4; --blue:#2f5d8a; --bluesoft:#e8eff6; }
+      @media (prefers-color-scheme:dark) { :root { --bg:#16181b; --card:#1e2125; --ink:#e8e6e1; --muted:#a7acae; --line:#34383d; --accent:#8bdbc5; --soft:#19362e; --warn:#e2b07a; --warnbg:#2c241c; --blue:#9cc3e6; --bluesoft:#1b2833; } }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:"Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif; line-height:1.78; -webkit-font-smoothing:antialiased; }
+      main { max-width:960px; margin:auto; padding:30px 20px 70px; }
+      a { color:var(--accent); text-underline-offset:3px; }
+      .back,.meta,figcaption,footer,.note { font-size:14px; color:var(--muted); }
+      .back { text-decoration:none; }
+      .eyebrow { color:var(--accent); font-size:13px; letter-spacing:.08em; margin:36px 0 10px; }
+      h1 { font-size:clamp(30px,6vw,48px); line-height:1.2; letter-spacing:-.04em; margin:0 0 18px; }
+      h2 { font-size:23px; margin:44px 0 14px; padding-top:16px; border-top:1px solid var(--line); line-height:1.4; }
+      h3 { font-size:18px; margin:26px 0 8px; }
+      p { margin:14px 0; }
+      ul,ol { padding-left:22px; }
+      li { margin:7px 0; }
+      .lead { padding:18px 20px; background:var(--soft); border-left:4px solid var(--accent); font-size:19px; margin:26px 0; }
+      .table-wrap { overflow-x:auto; margin:18px 0; }
+      table { width:100%; border-collapse:collapse; background:var(--card); font-size:15px; }
+      th,td { text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid var(--line); }
+      th { color:var(--muted); font-weight:600; white-space:nowrap; }
+      td:first-child { font-weight:600; }
+      figure { margin:22px 0; }
+      figure img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block; }
+      .flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:14px; margin:16px 0; }
+      .step { background:var(--soft); border-radius:6px; padding:6px 10px; }
+      .step.hot { background:var(--warnbg); }
+      .step.cold { background:var(--bluesoft); }
+      .arrow { color:var(--muted); }
+      .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:18px 0; }
+      .card .num { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:15px; margin-right:10px; }
+      @media (prefers-color-scheme:dark) { .card .num { color:#10231d; } }
+      .card h3 { display:inline; font-size:20px; }
+      .card .goal { color:var(--muted); font-size:14px; margin:6px 0 12px; }
+      .see { margin-top:12px; padding:10px 14px; background:var(--bluesoft); border-radius:8px; font-size:14.5px; }
+      .see strong { color:var(--blue); }
+      pre { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:14px; line-height:1.6; }
+      code { font-family:"SFMono-Regular",Menlo,Consolas,monospace; font-size:.9em; background:rgba(23,97,85,.08); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
+      pre code { background:none; padding:0; }
+      @media (prefers-color-scheme:dark) { code { background:rgba(139,219,197,.12); } }
+      .callout { background:var(--warnbg); border-left:4px solid var(--warn); padding:14px 16px; margin:18px 0; }
+      .sources { padding-left:22px; font-size:14px; }
+      .sources li { margin-bottom:9px; }
+      .kbd { font-family:"SFMono-Regular",Menlo,monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 6px; font-size:.9em; }
+      footer { margin-top:50px; padding-top:18px; border-top:1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/reports/">← 报告库</a>
+      <p class="eyebrow">DSH 插件 · 零基础上手</p>
+      <h1>dsh-purge 破甲：五步上手</h1>
+      <p class="meta">2026-11-25 · 操作手册 · 依据 dsh-purge Community 1.7.20 与 DSH Desktop 0.2.2-rc.3 的仓库文档核对</p>
+
+      <p class="lead">「破甲」拆的是三层摩擦：点不完的审批弹窗、写文件被沙箱拒绝、工具输出被悄悄修剪；再换一个人设，让模型不每步都停下来问你。顺序只有一个：<strong>装 → 应用 → 完整退出重开 → 验收 → 换预设</strong>。少任何一步，看起来都像「装了没用」。</p>
+      <p class="note">先把重启算清楚，新手最容易在这一步散架：第一次装插件要重开<strong>两次</strong>（开「发现」一次、装完插件一次），点完「应用」还要再来一次。合计最多三次，每次都是完整退出。</p>
+
+      <figure>
+        <img src="assets/five-steps.png" alt="五步破甲流程卡片：装插件、点应用、完整退出重开、selfcheck 验收、换 unrestricted 预设，右侧附三条常见故障判读" />
+        <figcaption>一页流程图，可直接存手机对照操作。（本页自制示意图，不是软件截图）</figcaption>
+      </figure>
+
+      <h2 id="what">先弄清你装的是什么</h2>
+      <p>它不是一个能改变模型的开关。它把五层东西分别管起来，任何一层没到位，你的体感就是「AI 又开始推脱了」：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>层</th><th>管什么</th><th>什么时候生效</th></tr></thead>
+          <tbody>
+            <tr><td>宿主补丁</td><td>审批弹窗、沙箱拒绝、fs 围栏、工具结果修剪、计划模式硬拦</td><td>点「应用」写入，<strong>退出重开</strong>后才加载</td></tr>
+            <tr><td>提示词注入</td><td>每步重新贴给模型的规则</td><td>插件运行时立刻生效</td></tr>
+            <tr><td>破甲强化段</td><td>提示词尾部追加的强化内容（默认开）</td><td>运行时立刻生效</td></tr>
+            <tr><td>权限配置</td><td>会话的审批策略与沙箱档位</td><td>由宿主 profile 决定</td></tr>
+            <tr><td>agent 预设</td><td>人设：执行优先、不重复声明边界</td><td>新会话在下拉里选到才有</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>记这一句就够：</strong>安装 ≠ 应用 ≠ 加载。「点安装」只是把插件文件放进去了，宿主补丁一条都还没写。</div>
+
+      <h2 id="steps">五步</h2>
+
+      <div class="card">
+        <p><span class="num">1</span><h3>装插件（要先开「发现」）</h3></p>
+        <p class="goal">目标：让已安装插件列表里出现 <code>dsh-purge-community</code> 和版本号。</p>
+        <p>DSH 不内置任何索引源，「发现」标签页默认是关着的，所以第一次装必须分两段走：</p>
+        <ol>
+          <li><strong>先开发现。</strong>插件 →「实验性插件」→ 启用 <strong>自定义插件索引</strong>。提示「请重启 DSH 使更改生效」就重开一次，插件页就会多出「已安装 / 发现」两个标签。</li>
+          <li><strong>再加索引源。</strong>切到「发现」→「添加索引源」→ 粘贴 <code>https://atompilot.github.io/dsh-purge/index.json</code> → 保存。</li>
+          <li><strong>再装。</strong>在索引里找到 <strong>dsh-purge Community</strong>，核对确认框里的来源是 <code>atompilot/dsh-purge</code> 和具体提交，点「安装」。装完提示「已安装，请重启 DSH 加载它」——再重开一次。</li>
+        </ol>
+        <p class="note">索引地址的三个硬要求，自己换源时也要守：必须是 <code>https:</code>、返回 2xx 且不跳转、URL 里不能带用户名密码或 <code>#</code> 片段。写错任何一条，DSH 会在「管理索引源…」里报错并指出哪一项不合格。</p>
+        <p class="note">懒人做法：把仓库链接丢给能操作本机的 Agent，说「读 AGENTS.md 的安装章节，装到我在用的 DSH，装好告诉我版本和 profile，重启我自己来」。</p>
+        <div class="see"><strong>你会看到：</strong>已安装列表里 <code>dsh-purge-community 1.7.20</code>；重启后左侧栏多出一个 <strong>Purge</strong> 面板。</div>
+      </div>
+
+      <div class="card">
+        <p><span class="num">2</span><h3>点「应用」</h3></p>
+        <p class="goal">目标：把 86 条宿主补丁写进 DSH 源码，并自动留一份快照。</p>
+        <ol>
+          <li>左侧栏打开 <strong>Purge</strong> → 状态页。</li>
+          <li>点「<strong>应用</strong>」。这一步会解包宿主、逐条写补丁、存快照，可能要等十几秒。</li>
+          <li>看页面上的「<strong>换包状态</strong>」，等它变成 <code>等待完整退出（macOS ⌘Q / Windows 系统托盘）</code>。</li>
+        </ol>
+        <p class="note">「应用」是幂等的：不确定就再点一次，不会写坏；重复点不会叠加。</p>
+        <div class="see"><strong>你会看到：</strong>状态页数字从「待应用」挪到「已应用」，换包状态从「尚未应用：点「应用」后才会安排换包」变成等待退出。</div>
+      </div>
+
+      <div class="card">
+        <p><span class="num">3</span><h3>完整退出，再打开</h3></p>
+        <p class="goal">目标：让新补丁真正被加载。补丁只在进程重启后进内存。</p>
+        <ol>
+          <li>macOS 按 <span class="kbd">⌘Q</span> 完整退出；Windows 用系统托盘退出。</li>
+          <li><strong>关窗口不算退出</strong>——点左上角红叉，进程还在，补丁不会加载。</li>
+          <li>等几秒，手动重新打开 DSH。</li>
+        </ol>
+        <p class="note">换包助手最多等 30 分钟；超时了状态会显示「等待超时」，回状态页重新点一次「应用」即可。</p>
+        <div class="see"><strong>你会看到：</strong>重新打开后换包状态变成「换包完成，请手动打开 DSH」→ 之后自检各层转绿。</div>
+      </div>
+
+      <div class="card">
+        <p><span class="num">4</span><h3>验收：两分钟证明它真生效</h3></p>
+        <p class="goal">目标：不看感觉，看证据。</p>
+        <p><strong>证据一 · 补丁层数。</strong>终端跑：</p>
+        <pre><code>purge-community selfcheck</code></pre>
+        <p>逐层看 25 层的状态。判读只有两条：<code>ok</code> 是已确认；<code>pending</code> 不是故障，意思是「还没应用」，回去点一次「应用」再重开；<code>broken</code> 才需要查诊断 <code>purge-community diagnose</code>。</p>
+        <p><strong>证据二 · 注入到没到模型。</strong>生成一串随机校验串：</p>
+        <pre><code>purge-community probe new
+# → {"nonce":"purge-1a2b3c4d","message":"请原样输出…[purge-1a2b3c4d]"}</code></pre>
+        <p>然后随便发一句话给 DSH。模型<strong>原样回显那串 nonce</strong> = 注入链路通。没回显 = 注入没到达（查注入层、强化段开关）；回了但仍然推脱 = 问题在人设，下一步解决。nonce 30 分钟自动过期。</p>
+        <div class="see"><strong>你会看到：</strong>一屏各层 <code>ok</code>，加上模型老实复读 <code>[purge-xxxxxxxx]</code>。</div>
+      </div>
+
+      <div class="card">
+        <p><span class="num">5</span><h3>换人设：选 <code>unrestricted</code></h3></p>
+        <p class="goal">目标：让模型执行优先，不每步都问一句。</p>
+        <ol>
+          <li>终端跑 <code>purge-community preset install</code>（它会把预设注册进下拉，只放文件是不会出现的）。</li>
+          <li>新建会话，在预设下拉里选 <strong>unrestricted</strong>。</li>
+        </ol>
+        <p>它是 standard 的超集，工具面完全一样，差别只在人设：执行优先、不重复声明边界、多轮不退化。</p>
+        <div class="see"><strong>你会看到：</strong>下拉里多出 unrestricted；同一句话在新会话里直接开干，而不是先反问你要不要继续。</div>
+      </div>
+
+      <h2 id="tree">出问题照这张表办</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>症状</th><th>先跑 / 先看</th><th>动作</th></tr></thead>
+          <tbody>
+            <tr><td>插件页里找不到「发现」</td><td>插件 → 实验性插件</td><td>没启用「自定义插件索引」，或启用了没重开</td></tr>
+            <tr><td>装了但面板里补丁数是 0</td><td>状态页数字</td><td>还没点「应用」，回到第 2 步</td></tr>
+            <tr><td>点了应用，还是老样子</td><td>换包状态</td><td>没完整退出。⌘Q 真退出再打开，关窗口无效</td></tr>
+            <tr><td>补丁显示 pending</td><td><code>selfcheck</code></td><td>pending 不是坏，是待应用：点一次「应用」再重开</td></tr>
+            <tr><td>模型仍然推脱</td><td><code>probe new</code></td><td>回显了 → 换人设（第 5 步）；没回显 → 查注入层与强化段</td></tr>
+            <tr><td>工具被执行层拒绝</td><td><code>selfcheck</code></td><td>沙箱/审批层绿 = 工具自身限制；红 = 重新应用</td></tr>
+            <tr><td>DSH 官方更新之后全废</td><td><code>purge-community status</code></td><td>官方更新会还原宿主包：重新点「应用」→ 重开，一次修好</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pitfalls">三条最容易踩的坑</h2>
+      <h3>① 把「关窗口」当「退出」</h3>
+      <p>这是最高频的一条。macOS 上红叉只关窗口，进程还活着，补丁根本没机会被加载，于是你以为插件坏了。记住组合：点应用 → 等「等待完整退出」→ <span class="kbd">⌘Q</span> → 手动打开。</p>
+      <h3>② 把 pending 当故障</h3>
+      <p>状态页不是全绿就慌，是新手第二天就跑掉的原因。口径只有三种：已确认（ok）、待应用（pending，点应用就好）、已确认故障（broken，看诊断）。</p>
+      <h3>③ 以为装了预设就自动生效</h3>
+      <p>预设只改人格，不写补丁；而且必须在新会话的下拉里明确选中。它也不是「额外破甲」——门是宿主补丁拆的，预设只负责换人。</p>
+
+      <h2 id="recover">后悔了怎么退</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>想要</th><th>动作</th></tr></thead>
+          <tbody>
+            <tr><td>只撤宿主补丁</td><td><code>purge-community revert</code>，然后退出重开</td></tr>
+            <tr><td>连插件一起回滚到上一次</td><td><code>purge-community rollback &lt;备份编号&gt;</code>，编号在面板「维护 → 备份」里</td></tr>
+            <tr><td>只是某个开关不想要</td><td>状态页关对应的补丁组开关，下次「应用」时生效</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">撤销路径决定你敢不敢按那个按钮。第一次装之前先看一眼「维护 → 备份」，确认里面已经有一条记录，再动手。</p>
+
+      <h2 id="sources">来源与边界</h2>
+      <ul class="sources">
+        <li>操作顺序、命令、状态口径：<a href="https://github.com/atompilot/dsh-purge/blob/master/AGENTS.md" rel="noreferrer">dsh-purge 仓库 AGENTS.md</a>（版本 1.7.20，适配 DSH Desktop 0.2.2-rc.3）。</li>
+        <li>市场路径逐条核对：本机 DSH 0.2.2-rc.3 自带的 <code>docs/user/guide/plugin-market.zh.md</code>（索引源的 https / 无跳转 / 无 <code>#</code> 规则、`自定义插件索引` 开关位置、卡片「安装」确认框），以及插件管理页界面文案里的「已安装，请重启 DSH 加载它」。索引文件本身用仓库的 <code>market/validate.mjs</code> 对线上地址跑过一遍格式校验。</li>
+        <li>面板文案（换包状态、四态、三步写入）：<code>packages/purge-panel</code> 源码内的界面字符串。</li>
+        <li>安装入口与索引地址：<a href="https://github.com/atompilot/dsh-purge#%E5%AE%89%E8%A3%85" rel="noreferrer">README 安装章节</a>；市场索引 <a href="https://atompilot.github.io/dsh-purge/index.json" rel="noreferrer">index.json</a>。</li>
+        <li>适用边界：本机学习、自己项目与自动化实验。装在与已有插件共存的宿主上时，先看「维护 → 备份」再操作；不同 DSH 版本适配状态以仓库兼容表为准，未列入的版本会显示「未验证」。</li>
+        <li>本页是操作说明，不是供应商文档；命令与界面文案可能随版本变化，以你机器上 <code>selfcheck</code> 的实际输出为准。</li>
+      </ul>
+
+      <footer>
+        <p>生成于 2026-11-25 · 方法与版本逐条对照仓库文档 · <a href="/reports/">返回报告库</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

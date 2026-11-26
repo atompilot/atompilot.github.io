@@ -1,5 +1,37 @@
 window.ATOM_SEARCH_INDEX = [
 {
+  "title": "dsh-purge 破甲：五步上手",
+  "type": "操作手册 · 零基础上手",
+  "summary": "安装不等于应用，应用不等于加载。五步：装插件、点应用、⌘Q 完整退出重开、selfcheck 与 probe 验收、注册并选上 unrestricted 预设。每步附「你会看到什么」和一页流程图。",
+  "keywords": "dsh-purge 破甲 无限制模式 DeepSeek Harness DSH 插件 应用 换包 asar selfcheck probe nonce unrestricted 预设 教程 新手",
+  "url": "/reports/2026/11/dsh-purge-quickstart/",
+  "date": "2026-11-25"
+},
+{
+  "title": "为什么「关窗口」不算退出",
+  "type": "报告内主题 · 最高频踩坑",
+  "summary": "macOS 上点红叉只关窗口，进程还活着，宿主补丁根本没机会加载，于是你以为插件坏了。正确顺序：点应用 → 等「等待完整退出」→ ⌘Q → 手动打开。",
+  "keywords": "⌘Q 退出 重启 进程 补丁加载 换包 等待完整退出 关窗口 macOS",
+  "url": "/reports/2026/11/dsh-purge-quickstart/#pitfalls",
+  "date": "2026-11-25"
+},
+{
+  "title": "pending 不是故障：自检三态怎么读",
+  "type": "报告内主题 · 判读口径",
+  "summary": "ok 是已确认，pending 只是待应用（点一次「应用」再重开），broken 才是故障。把 pending 当坏，是新手第二天就跑掉的主要原因。",
+  "keywords": "selfcheck ok pending broken 自检 状态 判读 diagnose 漂移",
+  "url": "/reports/2026/11/dsh-purge-quickstart/#tree",
+  "date": "2026-11-25"
+},
+{
+  "title": "nonce 回显：证明注入真的到了模型",
+  "type": "报告内主题 · 验收方法",
+  "summary": "文件被改只证明宿主侧就绪。probe new 生成校验串，模型原样复读才算链路通：没回显查注入层，回了仍推脱就换人设。",
+  "keywords": "probe nonce 注入 验收 提示词 人设 预设 排查",
+  "url": "/reports/2026/11/dsh-purge-quickstart/#steps",
+  "date": "2026-11-25"
+},
+{
   "title": "同题脚本对照｜知识 × 轻新闻",
   "type": "报告 · 脚本实验",
   "summary": "三题十二稿。每题用三套开源 Skill 和现有脚本流程分别写一遍，任选两稿对照。",
