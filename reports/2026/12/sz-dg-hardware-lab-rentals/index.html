@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="深圳郊区与东莞临深 13 套实核租房看房看板：含全部室内实拍图、官方 2D 户型图与单人 AI 硬件工作间改造分析、车位比、到南山科技园驾车耗时、优缺点及原链接。" />
+    <meta name="keywords" content="深圳租房, 东莞临深租房, 硬件创业工作间, 宝安沙井, 光明凤凰城, 松山湖, 虎门, 凤岗, 车位比, 户型图分析, 南山科技园通勤" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#1f2328" />
+    <title>深圳郊区 vs 东莞临深：13 套硬件工作间租房看房看板 · 2026-12-01</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f5f1; --card: #fffefb; --ink: #1f2328; --muted: #5f6368; --line: #d8d5cc;
+        --accent: #176155; --soft: #e6f2ed; --warn: #8a4b12; --warnbg: #f8efe4;
+        --blue: #2f5d8a; --bluesoft: #e8eff6; --shadow: 0 2px 12px rgba(0,0,0,.04);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141619; --card: #1c1f24; --ink: #eae8e3; --muted: #a2a7ac; --line: #31353b;
+          --accent: #7fd4bc; --soft: #17332b; --warn: #e2b07a; --warnbg: #2b231b;
+          --blue: #8cbce6; --bluesoft: #1b2a38; --shadow: 0 4px 16px rgba(0,0,0,.25);
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+      main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+      a { color: var(--accent); text-underline-offset: 3px; }
+      .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+      .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .08em; margin: 22px 0 8px; font-weight: 600; }
+      h1 { font-size: clamp(28px, 4.6vw, 44px); line-height: 1.18; letter-spacing: -.035em; margin: 0 0 12px; }
+      .meta { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+      .lead { padding: 16px 20px; background: var(--soft); border-left: 4px solid var(--accent); font-size: 16px; margin: 18px 0 24px; border-radius: 0 10px 10px 0; }
+      .summary-kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 18px 0 26px; }
+      .sk { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+      .sk span { display: block; font-size: 12.5px; color: var(--muted); }
+      .sk strong { display: block; font-size: 22px; margin-top: 4px; letter-spacing: -.02em; }
+      .sk em { display: block; font-style: normal; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+      h2 { font-size: 21px; margin: 38px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 22px; }
+      .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); margin-bottom: 8px; align-items: center; }
+      .dot-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      th { color: var(--muted); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+      .jump-row { cursor: pointer; transition: background .15s; }
+      .jump-row:hover { background: var(--soft); }
+      .td-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+      .toolbar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 20px 0 18px; }
+      .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+      .filter-pill { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; transition: all .15s; }
+      .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+      @media (prefers-color-scheme: dark) { .filter-pill.active { color: #10231d; } }
+      .sort-group { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+      select { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+
+      .house-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 24px; box-shadow: var(--shadow); scroll-margin-top: 72px; }
+      .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: flex-start; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+      .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+      .code-badge { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; }
+      .code-badge.sz { background: var(--accent); }
+      .code-badge.dg { background: var(--blue); }
+      @media (prefers-color-scheme: dark) { .code-badge.sz, .code-badge.dg { color: #0e1a18; } }
+      .loc-badge { font-size: 12.5px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); padding: 1px 8px; border-radius: 6px; }
+      .pick-badge { font-size: 12px; font-weight: 600; color: var(--warn); background: var(--warnbg); padding: 2px 8px; border-radius: 6px; }
+      .card-title-wrap h3 { margin: 0; font-size: 23px; letter-spacing: -.02em; }
+      .card-sub { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+      .card-price-wrap { text-align: right; }
+      .rent { font-size: 28px; font-weight: 750; color: var(--accent); line-height: 1.1; }
+      .rent span { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+      .unit { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+      .card-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+      .fav-btn, .ext-btn { font-size: 13px; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; cursor: pointer; }
+      .fav-btn.active { background: var(--warnbg); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+      .ext-btn { background: var(--soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+      .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 14px 0 18px; }
+      .kpi { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+      .kpi span { display: block; font-size: 11.5px; color: var(--muted); }
+      .kpi strong { display: block; font-size: 13.5px; margin-top: 3px; line-height: 1.35; }
+      .kpi em { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+      .visual-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 18px; align-items: start; }
+      .subhead { font-size: 13px; font-weight: 650; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .fp-tag { font-weight: 500; font-size: 11.5px; background: var(--bluesoft); color: var(--blue); padding: 1px 7px; border-radius: 5px; }
+      .main-img-btn, .fp-img-btn { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
+      .main-img { width: 100%; height: 280px; object-fit: cover; display: block; }
+      .fp-img-btn img { width: 100%; height: 245px; object-fit: contain; display: block; background: #fff; padding: 4px; }
+      .zoom-hint { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.64); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 999px; }
+      .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+      .thumb { padding: 0; border: 2px solid transparent; border-radius: 7px; overflow: hidden; cursor: pointer; background: none; opacity: .72; transition: all .15s; }
+      .thumb.active, .thumb:hover { opacity: 1; border-color: var(--accent); }
+      .thumb img { width: 100%; height: 52px; object-fit: cover; display: block; }
+      .appliances { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+      .app-label { font-size: 12px; color: var(--muted); }
+      .pill { font-size: 11.5px; padding: 2px 7px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+      .fp-empty { padding: 26px 16px; border: 1px dashed var(--line); border-radius: 12px; font-size: 13.5px; color: var(--muted); background: var(--bg); text-align: center; }
+      .lab-note { margin-top: 10px; padding: 12px 14px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; font-size: 13.5px; line-height: 1.62; }
+
+      .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .pros, .cons { border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+      .pros { background: var(--soft); }
+      .cons { background: var(--warnbg); }
+      .pros h4, .cons h4 { margin: 0 0 6px; font-size: 13.5px; }
+      .pros ul, .cons ul { margin: 0; padding-left: 18px; }
+      .pros li, .cons li { margin: 4px 0; }
+
+      .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .guide-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+      .guide-card h3 { margin: 0 0 10px; font-size: 17px; }
+      .guide-card ul, .guide-card ol { margin: 0; padding-left: 20px; font-size: 14px; }
+      .guide-card li { margin: 6px 0; }
+
+      .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 100; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
+      .lightbox.open { display: flex; }
+      .lightbox img { max-width: 92%; max-height: 82%; border-radius: 10px; background: #fff; object-fit: contain; }
+      .lb-bar { color: #fff; margin-top: 12px; font-size: 14px; display: flex; gap: 16px; align-items: center; }
+      .lb-nav { background: rgba(255,255,255,.16); color: #fff; border: none; border-radius: 8px; padding: 6px 14px; cursor: pointer; font-size: 14px; }
+      .lb-close { position: absolute; top: 18px; right: 22px; background: rgba(255,255,255,.16); color: #fff; border: none; border-radius: 999px; width: 38px; height: 38px; font-size: 20px; cursor: pointer; }
+      footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+
+      @media (max-width: 860px) {
+        .summary-kpis, .kpi-strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
+        .visual-grid, .pc-grid, .guide-grid { grid-template-columns: 1fr; }
+        .card-price-wrap { text-align: left; }
+        .card-actions { justify-content: flex-start; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/reports/">← 报告库</a>
+      <p class="eyebrow">租房调研 · 单人 AI 硬件工作间选址</p>
+      <h1>深圳郊区 vs 东莞临深：13 套实核三房看房看板</h1>
+      <p class="meta">2026-12-01 · 贝壳找房详情页逐套实核（实拍图 + 官方 2D 户型图 + 家具水电）· 叠加公开车位规划比、嘉立创顺丰时效与至南山科技园驾车耗时测算</p>
+
+      <p class="lead">围绕<strong>停车方便（正规商品房地下车库）+ 非城中村 + 85–112㎡ 三房/复式搭独立电子调试与 3D 打印工作间 + 月租 &lt;80 元/㎡ + 精装全套家具拎包入住</strong>，从 680+ 条原始挂牌中剔除精装空房、商水商电公寓与低车位比老盘后，收敛出 <strong>6 套深圳郊区 + 7 套东莞临深</strong> 一站式图文对照。</p>
+
+      <div class="summary-kpis">
+        <div class="sk"><span>双核验备选</span><strong>13 套</strong><em>深圳郊区 6 · 东莞临深 7</em></div>
+        <div class="sk"><span>月租区间</span><strong>¥2,800–5,500</strong><em>29.5–61.8 元/㎡（均 &lt;80）</em></div>
+        <div class="sk"><span>最高车位比</span><strong>1 : 1.57</strong><em>深业松湖云城 / 凤岗 1:1.4</em></div>
+        <div class="sk"><span>嘉立创快递</span><strong>次日上午达</strong><em>深郊与东莞同省顺丰零时差</em></div>
+      </div>
+
+      <h2>一屏决策图：月租 vs 开车到南山科技园耗时</h2>
+      <div class="panel">
+        <div class="legend">
+          <span><i class="dot-swatch" style="background:var(--accent)"></i>深圳郊区（宝安/光明/龙华/坪山）</span>
+          <span><i class="dot-swatch" style="background:var(--blue)"></i>东莞临深（松山湖/虎门/凤岗/塘厦）</span>
+          <span>气泡越大 = 车位比越宽裕 · <strong>点击任意气泡或表格行直达该房源图文卡</strong></span>
+        </div>
+        <svg viewBox="0 0 680 340" style="width:100%;height:340px;display:block;" role="img" aria-label="13套房源月租与到南山科技园耗时散点图">
+<rect x="60" y="137.7" width="267.9" height="156.3" fill="var(--accent)" fill-opacity="0.07" rx="4"/>
+<text x="68" y="153.7" font-size="11" fill="var(--accent)" font-weight="600">黄金甜点区（≤45分 · ≤¥4,500）</text>
+<line x1="60" y1="244.3" x2="660" y2="244.3" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="52" y="248.3" text-anchor="end" font-size="11" fill="var(--muted)">¥3000</text>
+<line x1="60" y1="173.2" x2="660" y2="173.2" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="52" y="177.2" text-anchor="end" font-size="11" fill="var(--muted)">¥4000</text>
+<line x1="60" y1="102.2" x2="660" y2="102.2" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="52" y="106.2" text-anchor="end" font-size="11" fill="var(--muted)">¥5000</text>
+<line x1="60" y1="31.1" x2="660" y2="31.1" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="52" y="35.1" text-anchor="end" font-size="11" fill="var(--muted)">¥6000</text>
+<line x1="113.6" y1="24" x2="113.6" y2="294" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="113.6" y="312" text-anchor="middle" font-size="11" fill="var(--muted)">25分</text>
+<line x1="220.7" y1="24" x2="220.7" y2="294" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="220.7" y="312" text-anchor="middle" font-size="11" fill="var(--muted)">35分</text>
+<line x1="327.9" y1="24" x2="327.9" y2="294" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="327.9" y="312" text-anchor="middle" font-size="11" fill="var(--muted)">45分</text>
+<line x1="435.0" y1="24" x2="435.0" y2="294" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="435.0" y="312" text-anchor="middle" font-size="11" fill="var(--muted)">55分</text>
+<line x1="542.1" y1="24" x2="542.1" y2="294" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="542.1" y="312" text-anchor="middle" font-size="11" fill="var(--muted)">65分</text>
+<text x="360.0" y="334" text-anchor="middle" font-size="12" fill="var(--muted)">驾车到南山科技园（畅通耗时）→</text>
+<text x="14" y="159.0" text-anchor="middle" font-size="12" fill="var(--muted)" transform="rotate(-90 14 159.0)">月租金</text>
+<g class="dot-link" data-target="s1-huaide" style="cursor:pointer"><circle cx="167.1" cy="87.9" r="6.7" fill="var(--accent)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="156.1" y="91.9" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink)">S1 怀德公元</text></g>
+<g class="dot-link" data-target="s2-haiancheng" style="cursor:pointer"><circle cx="272.3" cy="66.6" r="7.9" fill="var(--accent)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="284.3" y="60.6" text-anchor="start" font-size="11" font-weight="600" fill="var(--ink)">S2 万丰海岸城</text></g>
+<g class="dot-link" data-target="s3-feilijun" style="cursor:pointer"><circle cx="274.3" cy="159.0" r="7.3" fill="var(--accent)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="274.3" y="181.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">S3 万科翡丽郡四期</text></g>
+<g class="dot-link" data-target="s4-shiguangjing" style="cursor:pointer"><circle cx="220.7" cy="66.6" r="6.7" fill="var(--accent)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="209.7" y="60.6" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink)">S4 中海时光境</text></g>
+<g class="dot-link" data-target="s5-guancheng" style="cursor:pointer"><circle cx="277.3" cy="87.9" r="7.7" fill="var(--accent)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="289.3" y="97.9" text-anchor="start" font-size="11" font-weight="600" fill="var(--ink)">S5 鸿荣源观城</text></g>
+<g class="dot-link" data-target="s6-jiahua" style="cursor:pointer"><line x1="430.0" y1="218.8" x2="415.0" y2="201.8" stroke="var(--line)" stroke-width="1"/><circle cx="430.0" cy="218.8" r="8.6" fill="var(--accent)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="412.0" y="204.8" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink)">S6 佳华领悦</text></g>
+<g class="dot-link" data-target="d1a-jinyusonghu" style="cursor:pointer"><line x1="435.0" y1="244.3" x2="440.0" y2="263.3" stroke="var(--line)" stroke-width="1"/><circle cx="435.0" cy="244.3" r="6.7" fill="var(--blue)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="443.0" y="266.3" text-anchor="start" font-size="11" font-weight="600" fill="var(--ink)">D1 万科金域松湖</text></g>
+<g class="dot-link" data-target="d1b-hongxinuoya" style="cursor:pointer"><line x1="432.0" y1="206.7" x2="443.0" y2="177.7" stroke="var(--line)" stroke-width="1"/><circle cx="432.0" cy="206.7" r="6.0" fill="var(--blue)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="446.0" y="180.7" text-anchor="start" font-size="11" font-weight="600" fill="var(--ink)">D2 万科虹溪诺雅</text></g>
+<g class="dot-link" data-target="d2-songhuyuncheng" style="cursor:pointer"><line x1="440.0" y1="208.7" x2="459.0" y2="201.7" stroke="var(--line)" stroke-width="1"/><circle cx="440.0" cy="208.7" r="10.4" fill="var(--blue)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="462.0" y="204.7" text-anchor="start" font-size="11" font-weight="600" fill="var(--ink)">D3 深业松湖云城</text></g>
+<g class="dot-link" data-target="d3a-wandahuafu" style="cursor:pointer"><circle cx="510.0" cy="237.2" r="8.6" fill="var(--blue)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="524.0" y="231.2" text-anchor="start" font-size="11" font-weight="600" fill="var(--ink)">D4 虎门万达</text></g>
+<g class="dot-link" data-target="d3b-chengshizhiguang" style="cursor:pointer"><circle cx="514.0" cy="251.4" r="7.0" fill="var(--blue)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="528.0" y="263.4" text-anchor="start" font-size="11" font-weight="600" fill="var(--ink)">D5 万科城市之光</text></g>
+<g class="dot-link" data-target="d4-fenggangsiji" style="cursor:pointer"><circle cx="327.9" cy="159.0" r="9.2" fill="var(--blue)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="340.9" y="163.0" text-anchor="start" font-size="11" font-weight="600" fill="var(--ink)">D6 凤岗四季花城</text></g>
+<g class="dot-link" data-target="d5-tangxiasiji" style="cursor:pointer"><circle cx="402.9" cy="258.5" r="7.3" fill="var(--blue)" fill-opacity="0.86" stroke="#fff" stroke-width="1.5"/><text x="389.9" y="262.5" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink)">D7 塘厦万科四季花城</text></g>
+</svg>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>编号 / 小区</th><th>户型 &amp; 面积</th><th>月租 / 单价</th><th>车位比</th><th>到南山科技园</th><th>水电 / 配套</th><th>链接</th></tr>
+            </thead>
+            <tbody>
+        <tr class="jump-row" data-target="s1-huaide">
+          <td><span class="code-badge sz">S1</span> <strong>怀德公元</strong><div class="td-sub">深圳·宝安福永</div></td>
+          <td>3室2厅2卫（复式）<div class="td-sub">88.0㎡</div></td>
+          <td><strong>¥5,200</strong><div class="td-sub">59.1 元/㎡</div></td>
+          <td><strong>1:1.0</strong><div class="td-sub">均衡</div></td>
+          <td><strong>25–35 分钟</strong><div class="td-sub">高峰 45–60 分钟</div></td>
+          <td>民水民电<div class="td-sub">8项齐</div></td>
+          <td><a href="https://sz.zu.ke.com/zufang/SZ2238148516331388928.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="s2-haiancheng">
+          <td><span class="code-badge sz">S2</span> <strong>万丰海岸城瀚府一期</strong><div class="td-sub">深圳·宝安沙井</div></td>
+          <td>3室2厅2卫<div class="td-sub">99.73㎡</div></td>
+          <td><strong>¥5,500</strong><div class="td-sub">55.1 元/㎡</div></td>
+          <td><strong>1:1.2</strong><div class="td-sub">充裕</div></td>
+          <td><strong>35–45 分钟</strong><div class="td-sub">高峰 50–75 分钟</div></td>
+          <td>民水民电<div class="td-sub">6项齐</div></td>
+          <td><a href="https://sz.zu.ke.com/zufang/SZ2226247466561306624.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="s3-feilijun">
+          <td><span class="code-badge sz">S3</span> <strong>万科翡丽郡四期</strong><div class="td-sub">深圳·宝安沙井</div></td>
+          <td>3室2厅2卫（大横厅）<div class="td-sub">88.07㎡</div></td>
+          <td><strong>¥4,200</strong><div class="td-sub">47.7 元/㎡</div></td>
+          <td><strong>1:1.1</strong><div class="td-sub">充裕</div></td>
+          <td><strong>35–45 分钟</strong><div class="td-sub">高峰 55–75 分钟</div></td>
+          <td>民水民电<div class="td-sub">7项齐</div></td>
+          <td><a href="https://sz.zu.ke.com/zufang/SZ2235580112806346752.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="s4-shiguangjing">
+          <td><span class="code-badge sz">S4</span> <strong>中海时光境花园</strong><div class="td-sub">深圳·光明凤凰城</div></td>
+          <td>3室2厅2卫<div class="td-sub">89.0㎡</div></td>
+          <td><strong>¥5,500</strong><div class="td-sub">61.8 元/㎡</div></td>
+          <td><strong>1:1.0</strong><div class="td-sub">均衡</div></td>
+          <td><strong>30–40 分钟</strong><div class="td-sub">高峰 50–70 分钟</div></td>
+          <td>民水民电<div class="td-sub">8项齐</div></td>
+          <td><a href="https://sz.zu.ke.com/zufang/SZ2234936050336137216.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="s5-guancheng">
+          <td><span class="code-badge sz">S5</span> <strong>鸿荣源观城</strong><div class="td-sub">深圳·龙华观澜</div></td>
+          <td>3室2厅1卫（核实卫数）<div class="td-sub">99.0㎡</div></td>
+          <td><strong>¥5,200</strong><div class="td-sub">52.5 元/㎡</div></td>
+          <td><strong>1:1.16</strong><div class="td-sub">充裕</div></td>
+          <td><strong>35–45 分钟</strong><div class="td-sub">高峰 60–80 分钟</div></td>
+          <td>燃气有<div class="td-sub">5项齐</div></td>
+          <td><a href="https://sz.zu.ke.com/zufang/SZ2223063771637612544.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="s6-jiahua">
+          <td><span class="code-badge sz">S6</span> <strong>佳华领悦广场</strong><div class="td-sub">深圳·坪山中心</div></td>
+          <td>3室2厅2卫<div class="td-sub">95.8㎡</div></td>
+          <td><strong>¥3,400</strong><div class="td-sub">35.5 元/㎡</div></td>
+          <td><strong>1:1.3</strong><div class="td-sub">充裕</div></td>
+          <td><strong>50–60 分钟</strong><div class="td-sub">高峰 80–100 分钟</div></td>
+          <td>燃气有<div class="td-sub">8项齐</div></td>
+          <td><a href="https://sz.zu.ke.com/zufang/SZ1777999319211704320.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="d1a-jinyusonghu">
+          <td><span class="code-badge dg">D1</span> <strong>万科金域松湖花园一期</strong><div class="td-sub">东莞·松山湖核心</div></td>
+          <td>3室2厅1卫（带入户花园）<div class="td-sub">93.0㎡</div></td>
+          <td><strong>¥3,000</strong><div class="td-sub">32.3 元/㎡</div></td>
+          <td><strong>1:1.0</strong><div class="td-sub">均衡</div></td>
+          <td><strong>50–60 分钟</strong><div class="td-sub">高峰 80–105 分钟</div></td>
+          <td>民水民电<div class="td-sub">9项齐</div></td>
+          <td><a href="https://dg.zu.ke.com/zufang/DG2222725882043170816.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="d1b-hongxinuoya">
+          <td><span class="code-badge dg">D2</span> <strong>万科虹溪诺雅</strong><div class="td-sub">东莞·松山湖核心</div></td>
+          <td>3室2厅2卫<div class="td-sub">97.0㎡</div></td>
+          <td><strong>¥3,500</strong><div class="td-sub">36.1 元/㎡</div></td>
+          <td><strong>1:0.9</strong><div class="td-sub">略紧</div></td>
+          <td><strong>50–60 分钟</strong><div class="td-sub">高峰 80–105 分钟</div></td>
+          <td>民水民电<div class="td-sub">9项齐</div></td>
+          <td><a href="https://dg.zu.ke.com/zufang/DG2223069887561990144.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="d2-songhuyuncheng">
+          <td><span class="code-badge dg">D3</span> <strong>深业松湖云城</strong><div class="td-sub">东莞·松山湖景区旁</div></td>
+          <td>3室2厅2卫<div class="td-sub">94.0㎡</div></td>
+          <td><strong>¥3,500</strong><div class="td-sub">37.2 元/㎡</div></td>
+          <td><strong>1:1.57</strong><div class="td-sub">充裕</div></td>
+          <td><strong>50–60 分钟</strong><div class="td-sub">高峰 80–105 分钟</div></td>
+          <td>燃气有<div class="td-sub">5项齐</div></td>
+          <td><a href="https://dg.zu.ke.com/zufang/DG2224891344915005440.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="d3a-wandahuafu">
+          <td><span class="code-badge dg">D4</span> <strong>虎门万达华府</strong><div class="td-sub">东莞·虎门万达</div></td>
+          <td>3室2厅2卫<div class="td-sub">93.0㎡</div></td>
+          <td><strong>¥3,100</strong><div class="td-sub">33.3 元/㎡</div></td>
+          <td><strong>1:1.3</strong><div class="td-sub">充裕</div></td>
+          <td><strong>55–70 分钟</strong><div class="td-sub">高峰 80–120 分钟</div></td>
+          <td>民水民电<div class="td-sub">8项齐</div></td>
+          <td><a href="https://dg.zu.ke.com/zufang/DG2139397442913697792.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="d3b-chengshizhiguang">
+          <td><span class="code-badge dg">D5</span> <strong>万科城市之光</strong><div class="td-sub">东莞·虎门公园</div></td>
+          <td>3室2厅2卫<div class="td-sub">94.0㎡</div></td>
+          <td><strong>¥2,900</strong><div class="td-sub">30.9 元/㎡</div></td>
+          <td><strong>1:1.05</strong><div class="td-sub">均衡</div></td>
+          <td><strong>55–70 分钟</strong><div class="td-sub">高峰 80–120 分钟</div></td>
+          <td>民水民电<div class="td-sub">8项齐</div></td>
+          <td><a href="https://dg.zu.ke.com/zufang/DG2202619082723819520.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="d4-fenggangsiji">
+          <td><span class="code-badge dg">D6</span> <strong>凤岗四季花城</strong><div class="td-sub">东莞·凤岗（贴龙岗平湖）</div></td>
+          <td>3室2厅2卫<div class="td-sub">94.0㎡</div></td>
+          <td><strong>¥4,200</strong><div class="td-sub">44.7 元/㎡</div></td>
+          <td><strong>1:1.4</strong><div class="td-sub">充裕</div></td>
+          <td><strong>40–50 分钟</strong><div class="td-sub">高峰 70–95 分钟</div></td>
+          <td>燃气有<div class="td-sub">8项齐</div></td>
+          <td><a href="https://dg.zu.ke.com/zufang/DG2230631155487473664.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr>
+
+        <tr class="jump-row" data-target="d5-tangxiasiji">
+          <td><span class="code-badge dg">D7</span> <strong>塘厦万科四季花城</strong><div class="td-sub">东莞·塘厦（贴龙华观澜）</div></td>
+          <td>3室2厅2卫<div class="td-sub">94.8㎡</div></td>
+          <td><strong>¥2,800</strong><div class="td-sub">29.5 元/㎡</div></td>
+          <td><strong>1:1.1</strong><div class="td-sub">充裕</div></td>
+          <td><strong>45–60 分钟</strong><div class="td-sub">高峰 80–110 分钟</div></td>
+          <td>民水民电<div class="td-sub">6项齐</div></td>
+          <td><a href="https://dg.zu.ke.com/zufang/DG2220533355730960384.html" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">原页 ↗</a></td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>逐套图文与户型分析（实拍 + 官方 2D 户型图 + 工作间布局）</h2>
+      <div class="toolbar">
+        <div class="filter-group">
+          <button type="button" class="filter-pill active" data-filter="all">全部 (13)</button>
+          <button type="button" class="filter-pill" data-filter="sz">深圳郊区 (6)</button>
+          <button type="button" class="filter-pill" data-filter="dg">东莞临深 (7)</button>
+          <button type="button" class="filter-pill" data-filter="park">车位比 ≥1:1.1</button>
+          <button type="button" class="filter-pill" data-filter="fast">到南山 ≤40分</button>
+          <button type="button" class="filter-pill" data-filter="cheap">月租 ≤¥4,000</button>
+          <button type="button" class="filter-pill" data-filter="fav">已收藏 (0)</button>
+        </div>
+        <div class="sort-group">
+          <span id="visible-count">当前显示 13 / 13 套</span>
+          <select id="sort-select" aria-label="排序方式">
+            <option value="default">推荐综合序</option>
+            <option value="rent">月租从低到高</option>
+            <option value="unit">单价元/㎡从低到高</option>
+            <option value="nanshan">到南山科技园从近到远</option>
+            <option value="parking">车位比从高到低</option>
+          </select>
+        </div>
+      </div>
+
+      <section id="cards-list">
+        
+        <article class="house-card" id="s1-huaide"
+          data-region="sz"
+          data-rent="5200"
+          data-unit="59.1"
+          data-nanshan="30"
+          data-parking="1.0">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge sz">S1</span>
+                <span class="loc-badge">深圳·宝安福永</span>
+                <span class="pick-badge">西部复式首选</span>
+              </div>
+              <h3>怀德公元</h3>
+              <p class="card-sub">3室2厅2卫（复式） · 88.0㎡ · 西南 · 中楼层/26层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥5,200<span>/月</span></div>
+              <div class="unit">59.1 元/㎡ · 年租约 ¥6.24万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="s1-huaide">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://sz.zu.ke.com/zufang/SZ2238148516331388928.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:1（地下 1,272 车位 + 地上 35）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 25–35 分钟</strong><em>高峰 45–60 分钟 · 18–22 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>宝安西部厂 10–15 分钟 · 嘉立创次日上午达</strong><em>107国道 / 宝安大道 → 南光 / 沿江高速</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>民水民电 · 有燃气</strong><em>随时入住 · 租期灵活（3年内）</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/s1-huaide/photo-1.jpg" data-caption="怀德公元 · 室内实拍">
+                <img class="main-img" src="assets/s1-huaide/photo-1.jpg" alt="怀德公元主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/s1-huaide/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/s1-huaide/photo-1.jpg" alt="怀德公元实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s1-huaide/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/s1-huaide/photo-2.jpg" alt="怀德公元实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s1-huaide/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/s1-huaide/photo-3.jpg" alt="怀德公元实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s1-huaide/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/s1-huaide/photo-4.jpg" alt="怀德公元实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s1-huaide/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/s1-huaide/photo-5.jpg" alt="怀德公元实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（8 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">电视</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span><span class="pill">天然气</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">本套实测带尺寸 2D 户型图（一层+二层）</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/s1-huaide/floorplan.jpg" data-caption="怀德公元 · 3室2厅2卫（复式）（88.0㎡）">
+                <img src="assets/s1-huaide/floorplan.jpg" alt="怀德公元户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>全场最强「下工上住」神户型！一层除 21.8㎡ 客厅与 6.4㎡ 厨房外，自带两间带门带外窗的独立房间——10.5㎡ 卧室 A（3.58×2.94m）专改封闭焊接/示波器/3D打印主实验室，紧邻的 7.3㎡ 书房做写代码与料箱储藏室；二层是 21.5㎡ 超大主卧套间（带 6.1㎡ 卫 + 4.1㎡ 独立衣帽间）+ 9.6㎡ 卧室 C + 阳台。气味、设备风扇噪音与起居睡眠实现物理分层隔离，后续养猫也不怕误闯实验台。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>复式上下层天然实现「一楼硬件工坊 + 二楼纯净睡眠/猫区」，实用面积远超同面积平层</li><li>到南山科技园全榜最近（畅通 25–35 分钟），到宝安沙井/福永穿戴工厂仅 10–15 分钟</li><li>8 项家具家电全齐 + 民水民电 + 随时入住，拎包卸货即可开干</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>非新盘（成熟品质社区），看房需实测楼梯宽度是否方便搬运大件，以及楼下车库租客月卡办理流程</li><li>挂牌价 ¥5,200 偏高，12 月年底看房建议目标砍到 ¥4,700–¥4,900 并谈 7–15 天免租期</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="s2-haiancheng"
+          data-region="sz"
+          data-rent="5500"
+          data-unit="55.1"
+          data-nanshan="40"
+          data-parking="1.2">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge sz">S2</span>
+                <span class="loc-badge">深圳·宝安沙井</span>
+                <span class="pick-badge">西部大盘标杆</span>
+              </div>
+              <h3>万丰海岸城瀚府一期</h3>
+              <p class="card-sub">3室2厅2卫 · 99.73㎡ · 东南 · 低楼层/52层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥5,500<span>/月</span></div>
+              <div class="unit">55.1 元/㎡ · 年租约 ¥6.60万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="s2-haiancheng">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://sz.zu.ke.com/zufang/SZ2226247466561306624.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:1.2（地下三层分区管理，充裕）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 35–45 分钟</strong><em>高峰 50–75 分钟 · 32–36 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>沙井/松岗模具与贴片厂 5–15 分钟 · 嘉立创次日上午达</strong><em>宝安大道 → 京港澳高速 / 广深沿江高速</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>民水民电 · 有燃气</strong><em>随时入住 · 押一付一（贝壳自营）</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/s2-haiancheng/photo-1.jpg" data-caption="万丰海岸城瀚府一期 · 室内实拍">
+                <img class="main-img" src="assets/s2-haiancheng/photo-1.jpg" alt="万丰海岸城瀚府一期主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/s2-haiancheng/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/s2-haiancheng/photo-1.jpg" alt="万丰海岸城瀚府一期实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s2-haiancheng/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/s2-haiancheng/photo-2.jpg" alt="万丰海岸城瀚府一期实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s2-haiancheng/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/s2-haiancheng/photo-3.jpg" alt="万丰海岸城瀚府一期实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s2-haiancheng/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/s2-haiancheng/photo-4.jpg" alt="万丰海岸城瀚府一期实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s2-haiancheng/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/s2-haiancheng/photo-5.jpg" alt="万丰海岸城瀚府一期实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（6 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">本套官方 2D 户型图</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/s2-haiancheng/floorplan.jpg" data-caption="万丰海岸城瀚府一期 · 3室2厅2卫（99.73㎡）">
+                <img src="assets/s2-haiancheng/floorplan.jpg" alt="万丰海岸城瀚府一期户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>近 100㎡ 标准大竖厅三房两卫，动静分区明晰：入户带独立玄关（天然防猫冲门缓冲），宽敞竖厅直通大景观阳台，非常适合放客厅基座与未来猫活动；右侧走廊进入主卧套间（带独立明卫 A）与两间带外窗次卧。建议把靠近南/东侧靠外的独立次卧改造成封闭工作间、另一间次卧做样机与纸箱库。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>2023 年后交付次新标杆大盘，地下三层车库车位比约 1:1.2，楼下即海岸城购物中心与山姆会员店</li><li>贝壳自营支持押一付一、随时入住、民水民电，近百平三房两卫空间非常从容</li><li>位于宝安沙井穿戴供应链腹地，发同城闪送给周边贴片/手板厂 1 小时内达</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>本套为低楼层（总高 52 层），需实地查验采光以及是否临近商场人流或 11 号线高架噪音</li><li>租客办理地下车库月卡通常要求房东配合做「房屋租赁备案」，签约前务必致电物业核实</li><li>未含宽带与电视，入住后需自行拉电信/联通千兆宽带</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="s3-feilijun"
+          data-region="sz"
+          data-rent="4200"
+          data-unit="47.7"
+          data-nanshan="40"
+          data-parking="1.1">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge sz">S3</span>
+                <span class="loc-badge">深圳·宝安沙井</span>
+                <span class="pick-badge">西部横厅性价比王</span>
+              </div>
+              <h3>万科翡丽郡四期</h3>
+              <p class="card-sub">3室2厅2卫（大横厅） · 88.07㎡ · 南 · 低楼层/31层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥4,200<span>/月</span></div>
+              <div class="unit">47.7 元/㎡ · 年租约 ¥5.04万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="s3-feilijun">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://sz.zu.ke.com/zufang/SZ2235580112806346752.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:1.1（约 1,270 车位 · 详情标明可租用车位）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 35–45 分钟</strong><em>高峰 55–75 分钟 · 33–37 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>沙井/松岗硬件厂 10–15 分钟 · 嘉立创次日上午达</strong><em>宝安大道 → 京港澳高速 / 广深沿江高速</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>民水民电 · 有燃气</strong><em>随时入住 · 租期 1 年内</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/s3-feilijun/photo-1.jpg" data-caption="万科翡丽郡四期 · 室内实拍">
+                <img class="main-img" src="assets/s3-feilijun/photo-1.jpg" alt="万科翡丽郡四期主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/s3-feilijun/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/s3-feilijun/photo-1.jpg" alt="万科翡丽郡四期实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s3-feilijun/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/s3-feilijun/photo-2.jpg" alt="万科翡丽郡四期实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s3-feilijun/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/s3-feilijun/photo-3.jpg" alt="万科翡丽郡四期实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s3-feilijun/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/s3-feilijun/photo-4.jpg" alt="万科翡丽郡四期实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s3-feilijun/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/s3-feilijun/photo-5.jpg" alt="万科翡丽郡四期实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（7 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">电视</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">本套实测带尺寸 2D 户型图</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/s3-feilijun/floorplan.jpg" data-caption="万科翡丽郡四期 · 3室2厅2卫（大横厅）（88.07㎡）">
+                <img src="assets/s3-feilijun/floorplan.jpg" alt="万科翡丽郡四期户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>极少见的 32.0㎡（6.1 米大开间！）南北通透横厅三房两卫：南向 10.3㎡ 主卧 A 自带 2.2㎡ 衣帽间和 4.9㎡ 明卫 A；北向一字排开 9.2㎡ 卧室 C（3.09m 开间）和 8.3㎡ 卧室 B（2.78m 开间），均带独立门和大外窗。9.2㎡ 卧室 C 改电子实验室，焊锡烟雾直排北窗完全不倒灌南向主卧；8.3㎡ 卧室 B 堆放样机纸箱；32㎡ 大横厅给猫跑酷和测基座拾音极爽！</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>深圳宝安罕见的 47.7 元/㎡ 万科精装双卫三房，比万丰海岸城每月便宜 ¥1,300（一年省 ¥1.56 万）</li><li>32㎡ 6.1m 大横厅 + 全明双卫 + 双北向独立次卧，工作间通风和动静隔离表现极优</li><li>详情页明确标注「租用车位」、车位比约 1:1.1、万科成熟物业管理</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>低楼层（总高 31 层），看房需重点核实白天自然采光与楼间距遮挡情况</li><li>小区建成年代早于海岸城/中海时光境，公区崭新度略逊一筹；宽带需自装</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="s4-shiguangjing"
+          data-region="sz"
+          data-rent="5500"
+          data-unit="61.8"
+          data-nanshan="35"
+          data-parking="1.0">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge sz">S4</span>
+                <span class="loc-badge">深圳·光明凤凰城</span>
+                <span class="pick-badge">光明次新品质王</span>
+              </div>
+              <h3>中海时光境花园</h3>
+              <p class="card-sub">3室2厅2卫 · 89.0㎡ · 东南 · 高楼层/50层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥5,500<span>/月</span></div>
+              <div class="unit">61.8 元/㎡ · 年租约 ¥6.60万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="s4-shiguangjing">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://sz.zu.ke.com/zufang/SZ2234936050336137216.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>1:1（1,739 户配 ~1,740 车位 · 新盘入住率未满极好停）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 30–40 分钟</strong><em>高峰 50–70 分钟 · 28–33 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>宝安松岗/石岩/沙井 20–30 分钟 · 嘉立创次日上午达</strong><em>南光高速 / 龙大高速直插西丽与南山科技园</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>民水民电 · 有燃气</strong><em>随时入住 · 租期 1 年内</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/s4-shiguangjing/photo-1.jpg" data-caption="中海时光境花园 · 室内实拍">
+                <img class="main-img" src="assets/s4-shiguangjing/photo-1.jpg" alt="中海时光境花园主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/s4-shiguangjing/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/s4-shiguangjing/photo-1.jpg" alt="中海时光境花园实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s4-shiguangjing/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/s4-shiguangjing/photo-2.jpg" alt="中海时光境花园实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s4-shiguangjing/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/s4-shiguangjing/photo-3.jpg" alt="中海时光境花园实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s4-shiguangjing/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/s4-shiguangjing/photo-4.jpg" alt="中海时光境花园实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s4-shiguangjing/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/s4-shiguangjing/photo-5.jpg" alt="中海时光境花园实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（8 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">电视</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span><span class="pill">天然气</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">同小区 89㎡ 实测带尺寸 2D 户型图</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/s4-shiguangjing/floorplan.jpg" data-caption="中海时光境花园 · 3室2厅2卫（89.0㎡）">
+                <img src="assets/s4-shiguangjing/floorplan.jpg" alt="中海时光境花园户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>26.9㎡ 长竖厅（进深 8.48m）+ 4.1㎡ 南向阳台 + 全明双卫。东南角 13.7㎡ 主卧 B 双面采光带 3.7㎡ 明卫；亮点在北端 7.4㎡ 卧室 C 拥有 L 型双面转角外窗，离主卧有走道和公卫缓冲，排风采光极佳，专改封闭电子调试/3D打印间非常顺手；南向 7.3㎡ 卧室 A 可做书房或样机库。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>近年新交楼中海高品质精装盘，高楼层东南朝向采光通风极好，几乎无老旧潮湿感</li><li>南光/龙大高速免费直通南山科技园（畅通 30–40 分钟），去宝安西部厂也仅 20–30 分钟</li><li>当前入住率尚未饱和，1:1 地下车库非常好停；8 项家具家电全齐 + 民水民电</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>中海物业费偏高（约 ¥4.5/㎡·月，约 ¥400/月），签约前确认物业费承担方</li><li>50 层超高层住宅，部分单元早晚高峰等电梯时间较长；凤凰城周边局部仍有在建工地</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="s5-guancheng"
+          data-region="sz"
+          data-rent="5200"
+          data-unit="52.5"
+          data-nanshan="40"
+          data-parking="1.16">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge sz">S5</span>
+                <span class="loc-badge">深圳·龙华观澜</span>
+                <span class="pick-badge">居中东西通吃枢纽</span>
+              </div>
+              <h3>鸿荣源观城</h3>
+              <p class="card-sub">3室2厅1卫（核实卫数） · 99.0㎡ · 东南 · 低楼层/42层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥5,200<span>/月</span></div>
+              <div class="unit">52.5 元/㎡ · 年租约 ¥6.24万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="s5-guancheng">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://sz.zu.ke.com/zufang/SZ2223063771637612544.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>1:1.03–1.29（首期超 1,598 车位 · 新交付极宽松）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 35–45 分钟</strong><em>高峰 60–80 分钟 · 30–36 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>往西去宝安石岩/沙井 25–35 分钟 · 往东去龙岗平湖/坂田 20–30 分钟</strong><em>观澜大道 → 梅观高速 → 南坪快速 / 留仙大道</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>燃气有 · 看房核实民水民电</strong><em>随时入住 · 押一付一（贝壳自营）</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/s5-guancheng/photo-1.jpg" data-caption="鸿荣源观城 · 室内实拍">
+                <img class="main-img" src="assets/s5-guancheng/photo-1.jpg" alt="鸿荣源观城主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/s5-guancheng/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/s5-guancheng/photo-1.jpg" alt="鸿荣源观城实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s5-guancheng/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/s5-guancheng/photo-2.jpg" alt="鸿荣源观城实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s5-guancheng/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/s5-guancheng/photo-3.jpg" alt="鸿荣源观城实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s5-guancheng/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/s5-guancheng/photo-4.jpg" alt="鸿荣源观城实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s5-guancheng/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/s5-guancheng/photo-5.jpg" alt="鸿荣源观城实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（5 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">冰箱</span><span class="pill">床</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">本套官方 2D 户型图</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/s5-guancheng/floorplan.jpg" data-caption="鸿荣源观城 · 3室2厅1卫（核实卫数）（99.0㎡）">
+                <img src="assets/s5-guancheng/floorplan.jpg" alt="鸿荣源观城户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>99㎡ 经典三开间东南向大三房：入户独立玄关 + 明厨，长竖厅直连阳台；东南角主卧 A 双面采光宽敞，中间卧室 B 朝南，北侧独立次卧带外窗且紧邻明卫。北侧房间与主卧之间隔着次卧 B，天然适合做带门封闭硬件实验间；99㎡ 体量让客厅和储物冗余都很足。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>深圳中轴「居中枢纽」，无论后续核心贴片/模具厂落在宝安西还是龙岗东，车程都在 25–35 分钟内</li><li>鸿荣源刚交付百万方超新盘，车位比 1:1.03–1.29 且入住率尚低，停车非常轻松</li><li>贝壳自营押一付一、随时入住，单价 52.5 元/㎡</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>详情页设施栏漏勾热水器与宽带（大概率漏填或需补配），约看前先跟管家确认清楚</li><li>早晚高峰经梅观/南坪快速进南山科技园较易拥堵（60–80 分钟），更适合错峰出行</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="s6-jiahua"
+          data-region="sz"
+          data-rent="3400"
+          data-unit="35.5"
+          data-nanshan="55"
+          data-parking="1.3">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge sz">S6</span>
+                <span class="loc-badge">深圳·坪山中心</span>
+                <span class="pick-badge">深圳内车位性价比王</span>
+              </div>
+              <h3>佳华领悦广场</h3>
+              <p class="card-sub">3室2厅2卫 · 95.8㎡ · 南 · 低楼层/41层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥3,400<span>/月</span></div>
+              <div class="unit">35.5 元/㎡ · 年租约 ¥4.08万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="s6-jiahua">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://sz.zu.ke.com/zufang/SZ1777999319211704320.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:1.3（804 户配 1,060 车位 · 极宽松）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 50–60 分钟</strong><em>高峰 80–100 分钟 · 48–55 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>龙岗平湖/坪地厂 20–30 分钟 · 宝安西约 55–70 分钟 · 嘉立创次日达</strong><em>南坪快速 / 水官高速西行直达南山</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>燃气有 · 看房核实民水民电</strong><em>随时入住 · 押一付一（贝壳自营）</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/s6-jiahua/photo-1.jpg" data-caption="佳华领悦广场 · 室内实拍">
+                <img class="main-img" src="assets/s6-jiahua/photo-1.jpg" alt="佳华领悦广场主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/s6-jiahua/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/s6-jiahua/photo-1.jpg" alt="佳华领悦广场实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s6-jiahua/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/s6-jiahua/photo-2.jpg" alt="佳华领悦广场实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s6-jiahua/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/s6-jiahua/photo-3.jpg" alt="佳华领悦广场实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s6-jiahua/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/s6-jiahua/photo-4.jpg" alt="佳华领悦广场实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/s6-jiahua/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/s6-jiahua/photo-5.jpg" alt="佳华领悦广场实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（8 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">电视</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span><span class="pill">天然气</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">本套官方 2D 户型图</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/s6-jiahua/floorplan.jpg" data-caption="佳华领悦广场 · 3室2厅2卫（95.8㎡）">
+                <img src="assets/s6-jiahua/floorplan.jpg" alt="佳华领悦广场户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>95.8㎡ 极其规整的三房两卫双明卫格局：居中大客厅串联两侧功能区，右上角独立主卧套房带明卫 A，右下与中下两间带窗独立次卧方正紧凑，左侧配置明卫 B 与独立储物/生活阳台。右下角或靠近厨房旁房间改独立电子实验室，动线短、易整理。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>深圳境内罕见的 ¥3,400（35.5 元/㎡）近百平精装双卫三房，且为贝壳自营押一付一</li><li>车位比高达 1:1.3（804 户配 1,060 车位），停车几乎零焦虑</li><li>8 项家具家电全齐、随时入住</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>距南山科技园距离较远（48–55 km），畅通需 50–60 分钟、早晚高峰易达 1.5 小时+</li><li>若核心硬件工厂最终落在宝安沙井/福永，跨城通勤距离偏长，更适合供应链偏龙岗/坪山</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="d1a-jinyusonghu"
+          data-region="dg"
+          data-rent="3000"
+          data-unit="32.3"
+          data-nanshan="55"
+          data-parking="1.0">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge dg">D1</span>
+                <span class="loc-badge">东莞·松山湖核心</span>
+                <span class="pick-badge">松山湖入门性价比王</span>
+              </div>
+              <h3>万科金域松湖花园一期</h3>
+              <p class="card-sub">3室2厅1卫（带入户花园） · 93.0㎡ · 东南 · 高楼层/25层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥3,000<span>/月</span></div>
+              <div class="unit">32.3 元/㎡ · 年租约 ¥3.60万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="d1a-jinyusonghu">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://dg.zu.ke.com/zufang/DG2222725882043170816.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:1（地下+地上大车库 · 标明可租用车位）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 50–60 分钟</strong><em>高峰 80–105 分钟 · 50–55 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>光明/宝安松岗/沙井 25–35 分钟 · 长安模具带 25 分钟 · 嘉立创次日上午达</strong><em>莞深 / 龙大 / 南光高速直下南山</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>民水民电 · 有燃气</strong><em>随时入住 · 租用车位</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/d1a-jinyusonghu/photo-1.jpg" data-caption="万科金域松湖花园一期 · 室内实拍">
+                <img class="main-img" src="assets/d1a-jinyusonghu/photo-1.jpg" alt="万科金域松湖花园一期主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/d1a-jinyusonghu/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/d1a-jinyusonghu/photo-1.jpg" alt="万科金域松湖花园一期实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d1a-jinyusonghu/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/d1a-jinyusonghu/photo-2.jpg" alt="万科金域松湖花园一期实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d1a-jinyusonghu/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/d1a-jinyusonghu/photo-3.jpg" alt="万科金域松湖花园一期实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d1a-jinyusonghu/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/d1a-jinyusonghu/photo-4.jpg" alt="万科金域松湖花园一期实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d1a-jinyusonghu/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/d1a-jinyusonghu/photo-5.jpg" alt="万科金域松湖花园一期实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（9 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">电视</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span><span class="pill">暖气</span><span class="pill">天然气</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">同小区 93㎡ 实测带尺寸 2D 户型图</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/d1a-jinyusonghu/floorplan.jpg" data-caption="万科金域松湖花园一期 · 3室2厅1卫（带入户花园）（93.0㎡）">
+                <img src="assets/d1a-jinyusonghu/floorplan.jpg" alt="万科金域松湖花园一期户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>27.2㎡ 长竖厅（进深 9.08m）+ 7.1㎡ 大阳台 + 3.7㎡ 独立入户花园！入户花园简直是硬件 OPC + 养猫的双重神器：进门拆立创/嘉立创纸箱不脏客厅，同时形成防猫冲门的天然双道门。左侧 12.9㎡ 主卧 C 在最内侧，8.2㎡ 卧室 A 紧靠外侧，最适合做独立焊接/3D打印间；8.2㎡ 卧室 B 做样机收纳间。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>月租仅 ¥3,000（32.3 元/㎡），比宝安/光明同品质三房一年直省 ¥2.5 万–¥3 万</li><li>华为欧洲小镇旁，绿化与静谧度极高，极利深度写代码与客厅基座声学调优；高楼层视野好</li><li>9 项全齐 + 民水民电 + 随时入住 + 3.7㎡ 入户花园</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>该户型为单卫（2.6㎡ 明卫），独居足够但若常有合伙人/朋友来访略紧凑</li><li>到南山科技园约 50–55 km（畅通 50–60 分钟），高频跑深圳市中心社交不如宝安/光明便捷</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="d1b-hongxinuoya"
+          data-region="dg"
+          data-rent="3500"
+          data-unit="36.1"
+          data-nanshan="55"
+          data-parking="0.9">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge dg">D2</span>
+                <span class="loc-badge">东莞·松山湖核心</span>
+                <span class="pick-badge">松山湖大阳台品质盘</span>
+              </div>
+              <h3>万科虹溪诺雅</h3>
+              <p class="card-sub">3室2厅2卫 · 97.0㎡ · 南 · 中楼层/14层小高层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥3,500<span>/月</span></div>
+              <div class="unit">36.1 元/㎡ · 年租约 ¥4.20万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="d1b-hongxinuoya">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://dg.zu.ke.com/zufang/DG2223069887561990144.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:0.9（地下 2,749 车位 + 地面 · 标明可租用车位）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 50–60 分钟</strong><em>高峰 80–105 分钟 · 50–55 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>光明/宝安松岗/沙井 25–35 分钟 · 嘉立创次日上午达</strong><em>莞深 / 龙大 / 南光高速直下南山</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>民水民电 · 有燃气</strong><em>随时入住 · 租用车位</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/d1b-hongxinuoya/photo-1.jpg" data-caption="万科虹溪诺雅 · 室内实拍">
+                <img class="main-img" src="assets/d1b-hongxinuoya/photo-1.jpg" alt="万科虹溪诺雅主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/d1b-hongxinuoya/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/d1b-hongxinuoya/photo-1.jpg" alt="万科虹溪诺雅实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d1b-hongxinuoya/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/d1b-hongxinuoya/photo-2.jpg" alt="万科虹溪诺雅实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d1b-hongxinuoya/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/d1b-hongxinuoya/photo-3.jpg" alt="万科虹溪诺雅实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d1b-hongxinuoya/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/d1b-hongxinuoya/photo-4.jpg" alt="万科虹溪诺雅实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d1b-hongxinuoya/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/d1b-hongxinuoya/photo-5.jpg" alt="万科虹溪诺雅实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（9 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">电视</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span><span class="pill">暖气</span><span class="pill">天然气</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">同小区相近面积二手参考 2D 户型图（看房核实本套 97㎡ 3房实局）</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/d1b-hongxinuoya/floorplan.jpg" data-caption="万科虹溪诺雅 · 3室2厅2卫（97.0㎡）">
+                <img src="assets/d1b-hongxinuoya/floorplan.jpg" alt="万科虹溪诺雅户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>小高层低密度洋房格局（总高仅 14 层，告别 50 层等电梯焦虑！）。参考同盘经典大阳台设计，客厅宽大且入户端房间与主卧区被客厅物理隔开，天然适合把靠入户端独立房间改做封闭硬件实验室，快递进门零穿厅；且实拍客厅为瓷砖地，焊锡掉地不易烫伤地板。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>总高仅 14 层低密洋房社区（同盘含别墅区），居住安静、密度远低于深圳 50 层超高层</li><li>9 项家具家电全齐 + 民水民电 + 随时入住 + 万科物业，月租仅 ¥3,500</li><li>双卫生间配置，比金域松湖一期住得更宽裕</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>小区整体车位比约 1:0.9，虽有 2,749 个地下车位，仍建议看房时实地核实本栋晚间地库空位</li><li>实拍装修偏成熟温馨居家风（中式木家具），现代极简感略逊于全新次新盘</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="d2-songhuyuncheng"
+          data-region="dg"
+          data-rent="3500"
+          data-unit="37.2"
+          data-nanshan="55"
+          data-parking="1.57">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge dg">D3</span>
+                <span class="loc-badge">东莞·松山湖景区旁</span>
+                <span class="pick-badge">松山湖车位比天花板</span>
+              </div>
+              <h3>深业松湖云城</h3>
+              <p class="card-sub">3室2厅2卫 · 94.0㎡ · 南 · 低楼层/32层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥3,500<span>/月</span></div>
+              <div class="unit">37.2 元/㎡ · 年租约 ¥4.20万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="d2-songhuyuncheng">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://dg.zu.ke.com/zufang/DG2224891344915005440.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:1.57（仅 796 户配 1,252 车位 · 全榜顶尖！）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 50–60 分钟</strong><em>高峰 80–105 分钟 · 50–55 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>光明/宝安松岗/沙井 25–35 分钟 · 嘉立创次日上午达</strong><em>环湖路 → 龙大 / 南光高速直下南山</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>燃气有 · 看房核实民水民电</strong><em>随时入住 · 国企改善新盘</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/d2-songhuyuncheng/photo-1.jpg" data-caption="深业松湖云城 · 室内实拍">
+                <img class="main-img" src="assets/d2-songhuyuncheng/photo-1.jpg" alt="深业松湖云城主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/d2-songhuyuncheng/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/d2-songhuyuncheng/photo-1.jpg" alt="深业松湖云城实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d2-songhuyuncheng/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/d2-songhuyuncheng/photo-2.jpg" alt="深业松湖云城实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d2-songhuyuncheng/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/d2-songhuyuncheng/photo-3.jpg" alt="深业松湖云城实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d2-songhuyuncheng/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/d2-songhuyuncheng/photo-4.jpg" alt="深业松湖云城实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d2-songhuyuncheng/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/d2-songhuyuncheng/photo-5.jpg" alt="深业松湖云城实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（5 项）：</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">热水器</span><span class="pill">床</span><span class="pill">天然气</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">户型图与工作间分析 <span class="fp-tag">暂无公开 2D 图</span></div>
+              <div class="fp-empty">该小区交付较新，贝壳公开页暂未收录标准 2D 户型图；可结合左侧 5 张本套室内实拍判断格局与浅色瓷砖地面。</div>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>94㎡ 国企次新改善三房两卫（松湖烟雨景区旁），从实拍可见装修非常干净现代、全屋亮面浅色瓷砖地面（做硬件工作间不怕焊锡烫地板且极易打扫！）。看房时重点确认北向或靠入户端次卧的开窗面积，方便排焊锡烟和 3D 打印排气。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>车位比高达 1:1.57（796 户配 1,252 车位），全榜最充裕的停车体验之一，户数少社区极纯粹</li><li>现代次新精装颜值高，浅色瓷砖地面极利硬件工作间打理与养猫防抓</li><li>松湖烟雨景区旁，环境静谧适合高专注度研发</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>本套缺冰箱和洗衣机（已有床/衣柜/空调/热水器/天然气），签约时可谈房东配齐或自购二手/国补（约 ¥2,000）</li><li>距南山科技园 50–55 km（畅通 50–60 分钟）</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="d3a-wandahuafu"
+          data-region="dg"
+          data-rent="3100"
+          data-unit="33.3"
+          data-nanshan="62"
+          data-parking="1.3">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge dg">D4</span>
+                <span class="loc-badge">东莞·虎门万达</span>
+                <span class="pick-badge">虎门大车库商圈盘</span>
+              </div>
+              <h3>虎门万达华府</h3>
+              <p class="card-sub">3室2厅2卫 · 93.0㎡ · 南 · 高楼层/30层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥3,100<span>/月</span></div>
+              <div class="unit">33.3 元/㎡ · 年租约 ¥3.72万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="d3a-wandahuafu">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://dg.zu.ke.com/zufang/DG2139397442913697792.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:1–1:1.5（1,350 户统筹 1,300–2,000 车位 · 极好停）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 55–70 分钟</strong><em>高峰 80–120 分钟 · 60–65 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>长安 CNC/模具镇 10–15 分钟 · 宝安沙井/松岗 25–35 分钟 · 嘉立创次日达</strong><em>广深沿江高速（S3）直插前海与南山</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>民水民电 · 有燃气</strong><em>随时入住 · 8项全齐</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/d3a-wandahuafu/photo-1.jpg" data-caption="虎门万达华府 · 室内实拍">
+                <img class="main-img" src="assets/d3a-wandahuafu/photo-1.jpg" alt="虎门万达华府主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/d3a-wandahuafu/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/d3a-wandahuafu/photo-1.jpg" alt="虎门万达华府实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d3a-wandahuafu/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/d3a-wandahuafu/photo-2.jpg" alt="虎门万达华府实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d3a-wandahuafu/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/d3a-wandahuafu/photo-3.jpg" alt="虎门万达华府实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d3a-wandahuafu/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/d3a-wandahuafu/photo-4.jpg" alt="虎门万达华府实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d3a-wandahuafu/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/d3a-wandahuafu/photo-5.jpg" alt="虎门万达华府实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（8 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">电视</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span><span class="pill">天然气</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">同小区 93㎡ 实测带尺寸 2D 户型图（注：参考图为单卫，看房核对本套卫数）</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/d3a-wandahuafu/floorplan.jpg" data-caption="虎门万达华府 · 3室2厅2卫（93.0㎡）">
+                <img src="assets/d3a-wandahuafu/floorplan.jpg" alt="虎门万达华府户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>方正大气客餐厅一体 27.1㎡ + 9.1㎡ 超大明厨 + 4.9㎡ 阳台。南侧并排 8.7㎡ 卧室 A 与 8.3㎡ 卧室 C，北侧独立 13.5㎡ 大主卧 B 与两间次卧隔厅相望——物理动静隔离非常好！可以把厨房旁的 8.7㎡ 卧室 A 设为独立电子工作间，8.3㎡ 卧室 C 做样机仓库，主卧 B 独享安静。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>紧挨全国头号 CNC 与模具注塑镇——东莞长安（10–15 分钟），找机加工与手板极方便</li><li>万达商圈上盖车库体量极大（车位比可达 1:1.5），生活餐饮快递配套满格</li><li>月租 ¥3,100（33.3 元/㎡），民水民电 + 8 项全齐 + 高楼层随时入住</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>距南山科技园是本榜最远梯队（60–65 km，沿江高速畅通约 1 小时，高峰 1.5–2 小时）</li><li>商圈上盖车流人流较多，看房需实测关窗后的室内底噪（影响客厅基座硅麦调校）</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="d3b-chengshizhiguang"
+          data-region="dg"
+          data-rent="2900"
+          data-unit="30.9"
+          data-nanshan="62"
+          data-parking="1.05">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge dg">D5</span>
+                <span class="loc-badge">东莞·虎门公园</span>
+                <span class="pick-badge">虎门极低单价万科</span>
+              </div>
+              <h3>万科城市之光</h3>
+              <p class="card-sub">3室2厅2卫 · 94.0㎡ · 东 · 低楼层/50层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥2,900<span>/月</span></div>
+              <div class="unit">30.9 元/㎡ · 年租约 ¥3.48万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="d3b-chengshizhiguang">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://dg.zu.ke.com/zufang/DG2202619082723819520.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>≥ 1:1（地下+地面规范车库 · 标明可租用车位）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 55–70 分钟</strong><em>高峰 80–120 分钟 · 60–65 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>长安 CNC/模具镇 15 分钟 · 宝安沙井/松岗 25–35 分钟 · 嘉立创次日达</strong><em>广深沿江高速（S3）直插前海与南山</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>民水民电 · 有燃气</strong><em>随时入住 · 租用车位</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/d3b-chengshizhiguang/photo-1.jpg" data-caption="万科城市之光 · 室内实拍">
+                <img class="main-img" src="assets/d3b-chengshizhiguang/photo-1.jpg" alt="万科城市之光主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/d3b-chengshizhiguang/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/d3b-chengshizhiguang/photo-1.jpg" alt="万科城市之光实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d3b-chengshizhiguang/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/d3b-chengshizhiguang/photo-2.jpg" alt="万科城市之光实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d3b-chengshizhiguang/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/d3b-chengshizhiguang/photo-3.jpg" alt="万科城市之光实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d3b-chengshizhiguang/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/d3b-chengshizhiguang/photo-4.jpg" alt="万科城市之光实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d3b-chengshizhiguang/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/d3b-chengshizhiguang/photo-5.jpg" alt="万科城市之光实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（8 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">电视</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span><span class="pill">天然气</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">同小区 94㎡ 实测带尺寸 2D 户型图</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/d3b-chengshizhiguang/floorplan.jpg" data-caption="万科城市之光 · 3室2厅2卫（94.0㎡）">
+                <img src="assets/d3b-chengshizhiguang/floorplan.jpg" alt="万科城市之光户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>极其工整的万科经典动静分区竖厅双明卫：入户 → 4.8㎡ 明厨 + 24.9㎡ 竖厅 + 3.5㎡ 南向阳台；左侧三间卧室一字排开——南向 14.6㎡ 主卧 A（带 3.9㎡ 明卫 A）、中间 7.1㎡ 卧室 B、北向 9.2㎡ 卧室 C + 2.6㎡ 公卫 B。北向 9.2㎡ 卧室 C 离主卧最远，改焊接/3D打印工作间最理想，中间 7.1㎡ 专做备料纸箱间！</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>月租仅 ¥2,900（30.9 元/㎡），全榜最便宜的万科精装双卫 94㎡ 大三房</li><li>全明双卫 + 动静分区极其标准 + 民水民电 + 8 项全齐 + 随时入住</li><li>近虎门公园与长安镇，兼顾日常散步与去宝安/长安跑厂</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>距南山科技园约 60–65 km（畅通约 1 小时，高峰耗时较长）</li><li>50 层超高层且本套偏低楼层，需现场确认自然采光与早高峰梯速</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="d4-fenggangsiji"
+          data-region="dg"
+          data-rent="4200"
+          data-unit="44.7"
+          data-nanshan="45"
+          data-parking="1.4">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge dg">D6</span>
+                <span class="loc-badge">东莞·凤岗（贴龙岗平湖）</span>
+                <span class="pick-badge">临深东部车位王</span>
+              </div>
+              <h3>凤岗四季花城</h3>
+              <p class="card-sub">3室2厅2卫 · 94.0㎡ · 南 · 低楼层/30层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥4,200<span>/月</span></div>
+              <div class="unit">44.7 元/㎡ · 年租约 ¥5.04万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="d4-fenggangsiji">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://dg.zu.ke.com/zufang/DG2230631155487473664.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:1.4（~800 户配 1,085 车位 · 极宽松）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 40–50 分钟</strong><em>高峰 70–95 分钟 · 35–42 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>深圳龙岗平湖/坂田 NPI 厂 15–25 分钟 · 嘉立创次日上午达</strong><em>清平高速 / 水官高速 → 南坪快速直达南山</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>燃气有 · 看房核实民水民电</strong><em>随时入住 · 8项全齐</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/d4-fenggangsiji/photo-1.jpg" data-caption="凤岗四季花城 · 室内实拍">
+                <img class="main-img" src="assets/d4-fenggangsiji/photo-1.jpg" alt="凤岗四季花城主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/d4-fenggangsiji/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/d4-fenggangsiji/photo-1.jpg" alt="凤岗四季花城实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d4-fenggangsiji/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/d4-fenggangsiji/photo-2.jpg" alt="凤岗四季花城实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d4-fenggangsiji/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/d4-fenggangsiji/photo-3.jpg" alt="凤岗四季花城实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d4-fenggangsiji/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/d4-fenggangsiji/photo-4.jpg" alt="凤岗四季花城实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d4-fenggangsiji/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/d4-fenggangsiji/photo-5.jpg" alt="凤岗四季花城实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（8 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">电视</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span><span class="pill">天然气</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">同小区 94㎡ 实测带尺寸 2D 户型图</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/d4-fenggangsiji/floorplan.jpg" data-caption="凤岗四季花城 · 3室2厅2卫（94.0㎡）">
+                <img src="assets/d4-fenggangsiji/floorplan.jpg" alt="凤岗四季花城户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>28.5㎡ 超长竖厅（进深 9.34m！）+ 4.9㎡ 阳台，右侧三间全东向带窗卧室依次排布：入户北侧 7.5㎡ 卧室 A → 3.5㎡ 公卫 A → 9.8㎡ 卧室 B → 最南端 13.7㎡ 主卧 C（带 4.3㎡ 独立明卫 B）。把北端 7.5㎡ 卧室 A 改封闭硬件实验室，与南端主卧整整隔了公卫 + 卧室 B 两道空间，隔音与排烟隔离度堪称满分！</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>车位比高达 1:1.4（约 800 户配 1,085 车位），东莞临深板块里的顶级宽松停车盘</li><li>东莞离深圳最近「飞地」，开车 15 分钟进龙岗平湖/坂田，畅通 40–50 分钟到南山科技园</li><li>8 项家具家电全齐 + 随时入住 + 28.5㎡ 敞亮瓷砖客厅</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>月租 ¥4,200 在东莞偏高（已逼近宝安沙井万科翡丽郡），核心优势在于车位比 1:1.4 与紧贴龙岗</li><li>去宝安西部沙井/福永需横跨龙华，单程约 45–60 分钟</li></ul></div>
+          </div>
+        </article>
+
+        <article class="house-card" id="d5-tangxiasiji"
+          data-region="dg"
+          data-rent="2800"
+          data-unit="29.5"
+          data-nanshan="52"
+          data-parking="1.1">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="code-badge dg">D7</span>
+                <span class="loc-badge">东莞·塘厦（贴龙华观澜）</span>
+                <span class="pick-badge">东莞极低价灵活万科</span>
+              </div>
+              <h3>塘厦万科四季花城</h3>
+              <p class="card-sub">3室2厅2卫 · 94.8㎡ · 南 · 低楼层/30层 · 有电梯</p>
+            </div>
+            <div class="card-price-wrap">
+              <div class="rent">¥2,800<span>/月</span></div>
+              <div class="unit">29.5 元/㎡ · 年租约 ¥3.36万</div>
+              <div class="card-actions">
+                <button type="button" class="fav-btn" data-fav="d5-tangxiasiji">☆ 收藏对比</button>
+                <a class="ext-btn" href="https://dg.zu.ke.com/zufang/DG2220533355730960384.html" target="_blank" rel="noreferrer">贝壳原页 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi"><span>🚗 车位比与停车</span><strong>约 1:1.1（万科成熟大盘地下车库）</strong></div>
+            <div class="kpi"><span>🧭 到南山科技园</span><strong>畅通 45–60 分钟</strong><em>高峰 80–110 分钟 · 45–52 km</em></div>
+            <div class="kpi"><span>🏭 供应链 & 嘉立创</span><strong>龙华观澜/龙岗平湖 20–30 分钟 · 宝安西 35–45 分钟 · 嘉立创次日达</strong><em>梅观高速 / 莞深高速 → 外环 / 南坪快速</em></div>
+            <div class="kpi"><span>⚡ 水电与入住</span><strong>民水民电 · 有燃气</strong><em>随时入住 · 支持 1–3 个月或年租</em></div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="gallery-box">
+              <div class="subhead">实拍照片（5 张 · 点击主图放大）</div>
+              <button type="button" class="main-img-btn" data-zoom="assets/d5-tangxiasiji/photo-1.jpg" data-caption="塘厦万科四季花城 · 室内实拍">
+                <img class="main-img" src="assets/d5-tangxiasiji/photo-1.jpg" alt="塘厦万科四季花城主实拍图" loading="lazy"/>
+                <span class="zoom-hint">点击放大浏览</span>
+              </button>
+              <div class="thumbs"><button type="button" class="thumb active" data-src="assets/d5-tangxiasiji/photo-1.jpg" aria-label="查看实拍图 1"><img src="assets/d5-tangxiasiji/photo-1.jpg" alt="塘厦万科四季花城实拍图1" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d5-tangxiasiji/photo-2.jpg" aria-label="查看实拍图 2"><img src="assets/d5-tangxiasiji/photo-2.jpg" alt="塘厦万科四季花城实拍图2" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d5-tangxiasiji/photo-3.jpg" aria-label="查看实拍图 3"><img src="assets/d5-tangxiasiji/photo-3.jpg" alt="塘厦万科四季花城实拍图3" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d5-tangxiasiji/photo-4.jpg" aria-label="查看实拍图 4"><img src="assets/d5-tangxiasiji/photo-4.jpg" alt="塘厦万科四季花城实拍图4" loading="lazy"/></button><button type="button" class="thumb" data-src="assets/d5-tangxiasiji/photo-5.jpg" aria-label="查看实拍图 5"><img src="assets/d5-tangxiasiji/photo-5.jpg" alt="塘厦万科四季花城实拍图5" loading="lazy"/></button></div>
+              <div class="appliances"><span class="app-label">已核实配套（6 项）：</span><span class="pill">洗衣机</span><span class="pill">空调</span><span class="pill">衣柜</span><span class="pill">冰箱</span><span class="pill">热水器</span><span class="pill">床</span></div>
+            </div>
+            
+            <div class="fp-box">
+              <div class="subhead">官方 2D 户型图 <span class="fp-tag">本套实测带尺寸 2D 户型图</span></div>
+              <button type="button" class="fp-img-btn" data-zoom="assets/d5-tangxiasiji/floorplan.jpg" data-caption="塘厦万科四季花城 · 3室2厅2卫（94.8㎡）">
+                <img src="assets/d5-tangxiasiji/floorplan.jpg" alt="塘厦万科四季花城户型图" loading="lazy"/>
+                <span class="zoom-hint">点击放大看尺寸</span>
+              </button>
+              <div class="lab-note"><strong>硬件工作间布局分析：</strong>23.1㎡ 竖厅（进深 6.8m）+ 2.9㎡ 独立入户门厅 + 4.4㎡ 南向阳台；左侧三房一字排开：南向 14.0㎡ 主卧 A（带 4.1㎡ 明卫 A）、中间 7.9㎡ 卧室 B、北向 9.4㎡ 卧室 C + 3.3㎡ 明卫 B。北向 9.4㎡ 卧室 C 离主卧最远且带外窗，专做电子工作间；中间 7.9㎡ 做样机纸箱室，动静界线极其干脆。</div>
+            </div>
+          </div>
+
+          <div class="pc-grid">
+            <div class="pros"><h4>✅ 核心优点</h4><ul><li>全榜最低总价与最低单价（¥2,800/月，29.5 元/㎡）的万科精装双卫 95㎡ 三房</li><li>罕见同时支持 1–3 个月短租或直接签年租，试错与长期成本都极低</li><li>民水民电 + 随时入住 + 6 项核心家具家电全齐，紧贴深圳龙华观澜</li></ul></div>
+            <div class="cons"><h4>⚠️ 缺点与看房必查</h4><ul><li>早晚高峰经梅观高速/观澜进南山较拥堵（80–110 分钟），务必错峰出行</li><li>大盘交付年限稍久，看房需实查室内保养与空调制热状态</li></ul></div>
+          </div>
+        </article>
+      </section>
+
+      <h2>看房路线与硬件工作间验房清单</h2>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>🗺️ 2 天顺路实地看房路线</h3>
+          <ul>
+            <li><strong>Day 1（西部硬件走廊，强烈优先）</strong>：宝安福永 <code>S1 怀德公元复式</code> → 宝安沙井 <code>S2 万丰海岸城</code> / <code>S3 万科翡丽郡</code> → 光明 <code>S4 中海时光境</code> → 东莞松山湖 <code>D1 万科金域松湖</code> / <code>D3 深业松湖云城</code>。一天走完直观对比“¥5,200 深圳西部”与“¥3,200 松山湖”。</li>
+            <li><strong>Day 2（居中与东部备选）</strong>：龙华观澜 <code>S5 鸿荣源观城</code> → 东莞塘厦 <code>D7 万科四季花城</code> → 东莞凤岗 <code>D6 凤岗四季花城</code> → 虎门 <code>D4 万达华府</code> / <code>D5 万科城市之光</code>。</li>
+            <li><strong>已主动排雷名单</strong>：松山湖保利红珊瑚（车位比 1:0.6）、长安花园（2010 年老盘 1:0.4 无地库）、长安龙光江南大境/一湾云璟/鼎峰悦境与虎门保利时区（当前挂牌多为无家具空房）、碧海湾航道噪音区。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>🔧 签约前必查 5 项（停车 + 硬件工作间 + 养猫）</h3>
+          <ol>
+            <li><strong>直接致电物业验月卡</strong>：报具体房号问清“租客能否直接办地下月卡、月费多少、需不需要排队与房屋租赁备案、地下公用充电桩是否充裕”。</li>
+            <li><strong>工作间次卧 3 项硬指标</strong>：独立带门（关门彻底防猫误吞 0402 零件/碰热风枪）、直通外窗（焊锡吸烟机与 3D 打印排气）、优选瓷砖地与可靠接地三孔插座。</li>
+            <li><strong>年底 12 月砍价策略</strong>：房东怕空置过春节，表态长租 1 年+ 可直接尝试砍 ¥300–¥500/月 + 要 7–15 天免租期。</li>
+            <li><strong>宽带与收快递</strong>：确认能自拉电信/联通千兆，且顺丰/嘉立创箱子送货上门或离驿站极近。</li>
+            <li><strong>养猫条款写入合同</strong>：备注允许室内绝育猫、退房无抓损正常退押金。</li>
+          </ol>
+        </div>
+      </div>
+
+      <footer>
+        <p>数据口径说明：全部房源挂牌价、实拍图、2D 户型图与家具清单均采自 2026-12-01 贝壳找房公开页面（部分东莞次新盘采用同小区同面积段官方 2D 参考户型图，已在图注写明）；车位比来自楼盘公开规划与社区信息；到南山科技园驾车时间为常规高快速路估算，实际随高峰路况浮动，签约前请以实地看房与物业确认为准。 <a href="/reports/">返回报告库 ↗</a></p>
+      </footer>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大查看">
+      <button type="button" class="lb-close" id="lb-close" aria-label="关闭">×</button>
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-bar">
+        <button type="button" class="lb-nav" id="lb-prev">← 上一张</button>
+        <span id="lb-cap"></span>
+        <button type="button" class="lb-nav" id="lb-next">下一张 →</button>
+      </div>
+    </div>
+
+    <script>
+    
+  // Gallery thumbnail switch
+  document.querySelectorAll('.house-card').forEach(card => {
+    const mainBtn = card.querySelector('.main-img-btn');
+    const mainImg = card.querySelector('.main-img');
+    card.querySelectorAll('.thumb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        card.querySelectorAll('.thumb').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const src = btn.getAttribute('data-src');
+        mainImg.src = src;
+        mainBtn.setAttribute('data-zoom', src);
+      });
+    });
+  });
+
+  // Lightbox zoom
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+  let lbGroup = [], lbIdx = 0;
+  function openLb(src, cap, group) {
+    lbGroup = group && group.length ? group : [{ src, cap }];
+    lbIdx = Math.max(0, lbGroup.findIndex(x => x.src === src));
+    showLb();
+    lb.classList.add('open');
+  }
+  function showLb() {
+    const cur = lbGroup[lbIdx];
+    lbImg.src = cur.src;
+    lbCap.textContent = cur.cap + (lbGroup.length > 1 ? ` (${lbIdx + 1}/${lbGroup.length})` : '');
+  }
+  document.querySelectorAll('[data-zoom]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.house-card');
+      const name = card.querySelector('h3').textContent;
+      const items = [...card.querySelectorAll('.thumb')].map((t, i) => ({
+        src: t.getAttribute('data-src'),
+        cap: `${name} · 实拍图 ${i + 1}`
+      }));
+      const fp = card.querySelector('.fp-img-btn');
+      if (fp) items.push({ src: fp.getAttribute('data-zoom'), cap: fp.getAttribute('data-caption') });
+      openLb(btn.getAttribute('data-zoom'), btn.getAttribute('data-caption'), items);
+    });
+  });
+  document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+  document.getElementById('lb-prev').addEventListener('click', (e) => { e.stopPropagation(); lbIdx = (lbIdx - 1 + lbGroup.length) % lbGroup.length; showLb(); });
+  document.getElementById('lb-next').addEventListener('click', (e) => { e.stopPropagation(); lbIdx = (lbIdx + 1) % lbGroup.length; showLb(); });
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lb.classList.remove('open');
+    if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + lbGroup.length) % lbGroup.length; showLb(); }
+    if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbGroup.length; showLb(); }
+  });
+
+  // Smooth jump from scatter dots & table rows
+  document.querySelectorAll('.dot-link, .jump-row').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.getAttribute('data-target');
+      const target = document.getElementById(id);
+      if (target) {
+        if (target.style.display === 'none') {
+          document.querySelector('[data-filter="all"]').click();
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Favorites & Filter/Sort
+  const FAV_KEY = 'sz_dg_rental_favs_v1';
+  let favs = new Set();
+  try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch {}
+  function syncFavs() {
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+      const id = btn.getAttribute('data-fav');
+      const on = favs.has(id);
+      btn.classList.toggle('active', on);
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏对比';
+    });
+    const favFilter = document.querySelector('[data-filter="fav"]');
+    if (favFilter) favFilter.textContent = `已收藏 (${favs.size})`;
+  }
+  document.querySelectorAll('.fav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-fav');
+      if (favs.has(id)) favs.delete(id); else favs.add(id);
+      try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch {}
+      syncFavs();
+      applyFilterSort();
+    });
+  });
+  syncFavs();
+
+  let activeFilter = 'all';
+  const listEl = document.getElementById('cards-list');
+  const cardsArr = [...document.querySelectorAll('.house-card')];
+  const origOrder = new Map(cardsArr.map((el, i) => [el, i]));
+  const countEl = document.getElementById('visible-count');
+
+  function applyFilterSort() {
+    const sortBy = document.getElementById('sort-select').value;
+    const sorted = [...cardsArr].sort((a, b) => {
+      if (sortBy === 'rent') return (+a.dataset.rent) - (+b.dataset.rent);
+      if (sortBy === 'unit') return (+a.dataset.unit) - (+b.dataset.unit);
+      if (sortBy === 'nanshan') return (+a.dataset.nanshan) - (+b.dataset.nanshan);
+      if (sortBy === 'parking') return (+b.dataset.parking) - (+a.dataset.parking);
+      return origOrder.get(a) - origOrder.get(b);
+    });
+    let vis = 0;
+    sorted.forEach(card => {
+      let ok = true;
+      if (activeFilter === 'sz') ok = card.dataset.region === 'sz';
+      else if (activeFilter === 'dg') ok = card.dataset.region === 'dg';
+      else if (activeFilter === 'park') ok = parseFloat(card.dataset.parking) >= 1.1;
+      else if (activeFilter === 'fast') ok = parseFloat(card.dataset.nanshan) <= 40;
+      else if (activeFilter === 'cheap') ok = parseFloat(card.dataset.rent) <= 4000;
+      else if (activeFilter === 'fav') ok = favs.has(card.id);
+      card.style.display = ok ? '' : 'none';
+      if (ok) vis++;
+      listEl.appendChild(card);
+    });
+    countEl.textContent = `当前显示 ${vis} / ${cardsArr.length} 套`;
+  }
+  document.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.getAttribute('data-filter');
+      applyFilterSort();
+    });
+  });
+  document.getElementById('sort-select').addEventListener('change', applyFilterSort);
+
+    </script>
+  </body>
+</html>
