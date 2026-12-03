@@ -1,5 +1,37 @@
 window.ATOM_SEARCH_INDEX = [
 {
+  "title": "Kickstarter AI 硬件调研",
+  "type": "报告 · 消费硬件创业",
+  "summary": "21 个公开案例的产品图、认缴、价格、订阅和交付证据，支持筛选、并排对比和单台贡献估算。",
+  "keywords": "Kickstarter AI硬件 众筹 消费硬件 创业 竞品 Plaud HiDock Beni Rokid Bird Buddy PettiChat 眼镜 录音 陪伴",
+  "url": "/reports/2026/12/kickstarter-ai-hardware/",
+  "date": "2026-12-03"
+},
+{
+  "title": "PettiChat 宠物声音解读",
+  "type": "报告内案例 · 宠物硬件",
+  "summary": "935 位支持者，超早鸟约 119 美元。查看项圈、App、免月费承诺与出货证据。",
+  "keywords": "PettiChat 萌小译 宠物 翻译 猫叫 狗项圈 有声日记",
+  "url": "/reports/2026/12/kickstarter-ai-hardware/#project-pettichat",
+  "date": "2026-12-03"
+},
+{
+  "title": "Beni 跟拍机器人",
+  "type": "报告内案例 · 自动跟拍",
+  "summary": "从 Kickstarter 认缴到官方发货和用户签收，拆解自动跟拍、剪辑、硬件形态及档位价格。",
+  "keywords": "Beni Mondo Robotics 跟拍 自动剪辑 相机 机器人",
+  "url": "/reports/2026/12/kickstarter-ai-hardware/#project-beni",
+  "date": "2026-12-03"
+},
+{
+  "title": "AI 硬件的创业验证与单台贡献",
+  "type": "报告内主题 · 发布实验",
+  "summary": "录音、宠物与桌面陪伴三条路线的最小实验，附可调整的生产、履约、获客和平台费估算。",
+  "keywords": "创业验证 众筹发布 原型测试 意向金 成本 毛利 留存",
+  "url": "/reports/2026/12/kickstarter-ai-hardware/#launch",
+  "date": "2026-12-03"
+},
+{
   "title": "深圳郊区 vs 东莞临深：13 套实核三房看房看板",
   "type": "报告 · 租房选址",
   "summary": "6 套深圳郊区（宝安/光明/龙华/坪山）+ 7 套东莞临深（松山湖/虎门/凤岗/塘厦）实核三房/复式：含全部室内实拍图、官方 2D 户型图与单人硬件工作间改造分析、车位比、到南山科技园驾车耗时、嘉立创快递时效及优缺点。",
